@@ -1,0 +1,1115 @@
+/* =========================================================
+   VTB — DELIVERY ADDRESS EXPERIENCE
+========================================================= */
+
+.vtb-address-module {
+    --address-black: #101010;
+    --address-ivory: #f6f5f2;
+    --address-gold: #a48a65;
+    --address-muted: #74736f;
+    --address-border: #dfddd7;
+    --address-ease: cubic-bezier(.16, 1, .3, 1);
+
+    color: var(--address-black);
+}
+
+.vtb-address-module *,
+.vtb-address-module *::before,
+.vtb-address-module *::after {
+    box-sizing: border-box;
+}
+
+.vtb-address-module button {
+    cursor: pointer;
+}
+
+.vtb-address-module button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.vtb-address-module [hidden] {
+    display: none !important;
+}
+
+
+/* HEADER */
+
+.vtb-address-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: 38px;
+    margin-bottom: 30px;
+
+    background: linear-gradient(
+        125deg,
+        #eee9e0,
+        #e5ddce
+    );
+
+    border: 1px solid #ded6c8;
+
+    animation: vtbAddressReveal .8s backwards;
+}
+
+.vtb-address-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.vtb-address-back {
+    display: block;
+    width: fit-content;
+
+    margin-bottom: 28px;
+
+    color: #655c50;
+    font-size: 11px;
+}
+
+.vtb-address-header h2 {
+    margin: 12px 0;
+
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+.vtb-address-header p {
+    max-width: 440px;
+    margin: 0;
+
+    color: #6e675d;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.vtb-address-header-count {
+    display: inline-block;
+
+    margin-top: 25px;
+    padding: 9px 13px;
+
+    border: 1px solid #cbbda6;
+
+    color: #806b4d;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.vtb-address-watermark {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    z-index: -1;
+
+    transform: translateY(-50%);
+
+    font: italic clamp(140px, 20vw, 260px)
+        'Bodoni Moda', Georgia, serif;
+
+    color: rgba(128, 107, 77, .1);
+
+    pointer-events: none;
+}
+
+
+/* TOOLBAR */
+
+.vtb-address-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.vtb-address-toolbar h3 {
+    margin: 0 0 7px;
+
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: -.7px;
+}
+
+.vtb-address-toolbar p {
+    margin: 0;
+
+    color: var(--address-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* BUTTONS */
+
+.vtb-address-primary,
+.vtb-address-secondary,
+.vtb-address-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    min-height: 50px;
+    padding: 14px 20px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        transform .3s var(--address-ease);
+}
+
+.vtb-address-primary {
+    background: #101010;
+    color: #fff;
+    border: 1px solid #101010;
+}
+
+.vtb-address-secondary {
+    background: transparent;
+    color: #101010;
+    border: 1px solid #d8d5cf;
+}
+
+.vtb-address-danger {
+    background: #963e3e;
+    color: #fff;
+    border: 1px solid #963e3e;
+}
+
+
+/* ADDRESS GRID */
+
+.vtb-address-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.vtb-address-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: 25px;
+
+    background: #fff;
+    border: 1px solid var(--address-border);
+
+    animation: vtbAddressReveal
+        .7s var(--address-delay, 0ms) backwards;
+
+    transition:
+        border-color .3s ease,
+        box-shadow .4s ease,
+        transform .4s var(--address-ease);
+}
+
+.vtb-address-card.is-default {
+    border-color: #bba582;
+}
+
+.vtb-address-card.is-default::before {
+    content: '';
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #b49a72,
+        #e5d4b8,
+        #b49a72
+    );
+}
+
+.vtb-address-card-top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.vtb-address-card-icon {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    background: #f0ebe3;
+    color: #806b4d;
+}
+
+.vtb-address-card-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.vtb-address-card-label {
+    min-width: 0;
+}
+
+.vtb-address-card-label > span {
+    color: var(--address-muted);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.vtb-address-card-label h3 {
+    margin: 5px 0 0;
+
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 27px;
+    font-weight: 400;
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* DEFAULT ADDRESS */
+
+.vtb-address-default-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+
+    padding: 7px 10px;
+    margin-bottom: 18px;
+
+    background: #edf2eb;
+    color: #386747;
+
+    font-size: 10px;
+}
+
+
+/* ADDRESS DETAILS */
+
+.vtb-address-card-details {
+    flex: 1;
+
+    padding: 20px 0;
+
+    border-top: 1px solid var(--address-border);
+
+    overflow-wrap: anywhere;
+}
+
+.vtb-address-card-details > strong {
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.vtb-address-card-details address {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    color: #65645f;
+
+    font-size: 12px;
+    font-style: normal;
+    line-height: 1.8;
+}
+
+.vtb-address-landmark {
+    margin: 12px 0 0;
+
+    color: #77736c;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.vtb-address-phone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 18px;
+
+    color: #4f4c46;
+    font-size: 12px;
+}
+
+.vtb-address-phone svg {
+    flex-shrink: 0;
+    color: var(--address-gold);
+}
+
+
+/* ADDRESS ACTIONS */
+
+.vtb-address-set-default {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 13px;
+    margin-bottom: 18px;
+
+    background: #f3efe8;
+    border: 1px solid #e6ded0;
+
+    color: #806b4d;
+    font-size: 11px;
+
+    transition: background .3s ease;
+}
+
+.vtb-address-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-top: 16px;
+
+    border-top: 1px solid var(--address-border);
+}
+
+.vtb-address-edit,
+.vtb-address-delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    min-height: 36px;
+
+    background: transparent;
+    border: 0;
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.vtb-address-edit {
+    color: #242424;
+}
+
+.vtb-address-delete {
+    color: #a34b4b;
+}
+
+
+/* ADD ADDRESS CARD */
+
+.vtb-address-add-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    min-height: 290px;
+    padding: 25px;
+
+    background: transparent;
+    border: 1px dashed #c9bda9;
+
+    text-align: center;
+
+    transition:
+        background .3s ease,
+        border-color .3s ease;
+}
+
+.vtb-address-add-icon {
+    display: grid;
+    place-items: center;
+
+    width: 60px;
+    height: 60px;
+
+    background: #eee8dd;
+    color: #806b4d;
+    border-radius: 50%;
+
+    font-size: 30px;
+    font-weight: 300;
+
+    transition: transform .4s var(--address-ease);
+}
+
+.vtb-address-add-card strong {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.vtb-address-add-card > span:last-child {
+    color: var(--address-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* EMPTY STATE */
+
+.vtb-address-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 65px 25px;
+
+    background: #fff;
+    border: 1px solid var(--address-border);
+
+    text-align: center;
+
+    animation: vtbAddressReveal .8s backwards;
+}
+
+.vtb-address-empty-icon {
+    display: grid;
+    place-items: center;
+
+    width: 100px;
+    height: 100px;
+
+    margin-bottom: 25px;
+
+    background: #f0ebe3;
+    border-radius: 50%;
+    color: #a48a65;
+}
+
+.vtb-address-empty h3 {
+    margin: 14px 0;
+
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.vtb-address-empty p {
+    max-width: 320px;
+    margin: 0 0 25px;
+
+    color: var(--address-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* DELIVERY INFORMATION */
+
+.vtb-address-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+
+    margin-top: 25px;
+    padding: 23px;
+
+    background: #ebe6dc;
+    border: 1px solid #ded6c8;
+
+    color: #806b4d;
+}
+
+.vtb-address-information svg {
+    flex-shrink: 0;
+}
+
+.vtb-address-information strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vtb-address-information p {
+    margin: 7px 0 0;
+
+    color: #74736f;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+/* NATIVE DIALOGS */
+
+.vtb-address-dialog,
+.vtb-address-delete-dialog {
+    position: fixed;
+    inset: 0;
+
+    margin: auto;
+    padding: 0;
+
+    max-height: calc(100dvh - 40px);
+
+    background: #f6f5f2;
+    color: #101010;
+    border: 1px solid #dcd6cc;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.vtb-address-dialog {
+    width: min(740px, calc(100% - 32px));
+}
+
+.vtb-address-delete-dialog {
+    width: min(440px, calc(100% - 32px));
+}
+
+.vtb-address-dialog[open],
+.vtb-address-delete-dialog[open] {
+    animation: vtbAddressDialogIn .4s
+        var(--address-ease) backwards;
+}
+
+.vtb-address-dialog::backdrop,
+.vtb-address-delete-dialog::backdrop {
+    background: rgba(10, 10, 10, .65);
+
+    backdrop-filter: blur(5px);
+}
+
+body.vtb-address-dialog-open {
+    overflow: hidden;
+}
+
+.vtb-address-dialog-inner {
+    padding: 32px;
+}
+
+.vtb-address-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid var(--address-border);
+}
+
+.vtb-address-dialog-header h2 {
+    margin: 10px 0;
+
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: clamp(32px, 5vw, 45px);
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.vtb-address-dialog-header p {
+    margin: 0;
+
+    color: var(--address-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.vtb-address-close {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    background: transparent;
+    border: 1px solid #d8d5cf;
+
+    color: #101010;
+    font-size: 27px;
+    font-weight: 300;
+}
+
+
+/* ADDRESS FORM */
+
+.vtb-address-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.vtb-address-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    min-width: 0;
+}
+
+.vtb-address-field-wide {
+    grid-column: 1 / -1;
+}
+
+.vtb-address-field label {
+    color: #242424;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.vtb-address-field label span {
+    color: #a48a65;
+}
+
+.vtb-address-field input,
+.vtb-address-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+
+    padding: 13px 15px;
+
+    background: #fff;
+    border: 1px solid #dcdad5;
+    border-radius: 0;
+
+    color: #101010;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+
+    outline: none;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.vtb-address-field input::placeholder {
+    color: #94918b;
+    font-size: 12px;
+}
+
+.vtb-address-field input:focus,
+.vtb-address-field select:focus {
+    border-color: #a48a65;
+
+    box-shadow: 0 0 0 3px
+        rgba(164, 138, 101, .12);
+}
+
+.vtb-address-field input[aria-invalid="true"] {
+    border-color: #a34b4b;
+}
+
+.vtb-address-field small {
+    color: var(--address-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* FORM VALIDATION ERRORS */
+
+.vtb-address-form-errors {
+    padding: 15px;
+    margin-bottom: 22px;
+
+    background: #f8ecec;
+    border: 1px solid #e2c0c0;
+
+    color: #963e3e;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.vtb-address-form-errors ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+
+    list-style: disc;
+}
+
+
+/* DEFAULT CHECKBOX */
+
+.vtb-address-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    padding: 18px;
+    margin-top: 25px;
+
+    background: #eee9e0;
+    border: 1px solid #dfd6c7;
+
+    cursor: pointer;
+}
+
+.vtb-address-checkbox input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+
+    margin-top: 2px;
+
+    accent-color: #806b4d;
+}
+
+.vtb-address-checkbox strong {
+    display: block;
+
+    color: #514638;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.vtb-address-checkbox small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #74736f;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.vtb-address-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    padding-top: 25px;
+}
+
+
+/* DELETE CONFIRMATION */
+
+.vtb-address-delete-inner {
+    padding: 32px;
+    text-align: center;
+}
+
+.vtb-address-delete-icon {
+    display: grid;
+    place-items: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 20px;
+
+    background: #f1dfdf;
+    color: #a34b4b;
+
+    border-radius: 50%;
+}
+
+.vtb-address-delete-inner h2 {
+    margin: 0 0 15px;
+
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.vtb-address-delete-inner p {
+    margin: 0 0 12px;
+
+    color: #65645f;
+    font-size: 13px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+.vtb-address-delete-inner > small {
+    display: block;
+
+    color: #74736f;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.vtb-address-delete-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+
+/* LOADING STATE INSIDE NATIVE DIALOG */
+
+.vtb-address-dialog.is-submitting,
+.vtb-address-delete-dialog.is-submitting {
+    cursor: wait;
+}
+
+.vtb-address-dialog.is-submitting::after,
+.vtb-address-delete-dialog.is-submitting::after {
+    content: '';
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 35%;
+    height: 3px;
+
+    background: #b49a72;
+
+    animation: vtbAddressLoading 1.2s
+        ease-in-out infinite;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.vtb-address-module button:focus-visible,
+.vtb-address-module a:focus-visible {
+    outline: 2px solid #a48a65;
+    outline-offset: 4px;
+}
+
+
+/* DESKTOP HOVER */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .vtb-address-card:hover {
+        transform: translateY(-4px);
+
+        border-color: #bba582;
+
+        box-shadow: 0 12px 30px
+            rgba(30, 25, 15, .06);
+    }
+
+    .vtb-address-primary:not(:disabled):hover {
+        background: #302a22;
+        transform: translateY(-2px);
+    }
+
+    .vtb-address-secondary:hover {
+        background: #ebe6dc;
+    }
+
+    .vtb-address-danger:hover {
+        background: #773030;
+    }
+
+    .vtb-address-set-default:hover {
+        background: #eae1d3;
+    }
+
+    .vtb-address-add-card:hover {
+        background: #f0ebe3;
+        border-color: #a48a65;
+    }
+
+    .vtb-address-add-card:hover
+    .vtb-address-add-icon {
+        transform: rotate(90deg);
+    }
+
+}
+
+
+/* ANIMATIONS */
+
+@keyframes vtbAddressReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes vtbAddressDialogIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+@keyframes vtbAddressLoading {
+
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(400%);
+    }
+
+}
+
+
+/* TABLET */
+
+@media (max-width: 1150px) {
+
+    .vtb-address-grid {
+        gap: 15px;
+    }
+
+    .vtb-address-card {
+        padding: 20px;
+    }
+
+    .vtb-address-toolbar h3 {
+        font-size: 26px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    .vtb-address-header {
+        padding: 25px;
+    }
+
+    .vtb-address-header h2 {
+        font-size: clamp(36px, 7vw, 48px);
+    }
+
+    .vtb-address-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .vtb-address-toolbar > button {
+        width: 100%;
+    }
+
+    .vtb-address-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vtb-address-card {
+        padding: 23px;
+    }
+
+    .vtb-address-add-card {
+        min-height: 200px;
+    }
+
+    .vtb-address-empty {
+        padding: 45px 20px;
+    }
+
+    .vtb-address-dialog {
+        inset: auto 0 0;
+
+        width: 100%;
+        max-width: 100%;
+
+        max-height: 92dvh;
+
+        margin: 0;
+
+        border-radius: 18px 18px 0 0;
+    }
+
+    .vtb-address-dialog-inner {
+        padding: 24px 20px;
+
+        padding-bottom: max(
+            24px,
+            env(safe-area-inset-bottom)
+        );
+    }
+
+    .vtb-address-dialog-actions {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .vtb-address-header {
+        padding: 20px;
+    }
+
+    .vtb-address-card {
+        padding: 20px;
+    }
+
+    .vtb-address-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .vtb-address-dialog-header h2 {
+        font-size: 32px;
+    }
+
+    .vtb-address-delete-inner {
+        padding: 25px 20px;
+    }
+
+    .vtb-address-delete-actions {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vtb-address-module *,
+    .vtb-address-module *::before,
+    .vtb-address-module *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

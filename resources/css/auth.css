@@ -1,0 +1,1436 @@
+/* =========================================================
+   VTB — PREMIUM AUTHENTICATION EXPERIENCE
+   Desktop, Tablet & Mobile
+========================================================= */
+
+.vtb-auth-page {
+    --auth-black: #101010;
+    --auth-ivory: #f6f5f2;
+    --auth-white: #ffffff;
+    --auth-gold: #c5a572;
+    --auth-muted: #74736f;
+    --auth-border: #dcdad5;
+    --auth-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    margin: 0;
+    background: var(--auth-ivory);
+    color: var(--auth-black);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+
+.vtb-auth-page *,
+.vtb-auth-page *::before,
+.vtb-auth-page *::after {
+    box-sizing: border-box;
+}
+
+.vtb-auth-page [hidden] {
+    display: none !important;
+}
+
+.vtb-auth-page a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.vtb-auth-page button,
+.vtb-auth-page input {
+    font: inherit;
+}
+
+.vtb-auth-page button {
+    cursor: pointer;
+}
+
+.vtb-auth-page :focus-visible {
+    outline: 2px solid #8c7046;
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.vtb-auth-shell {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+
+/* =========================================================
+   CINEMATIC EDITORIAL PANEL
+========================================================= */
+
+.vtb-auth-editorial {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #1b1b1b;
+    color: #fff;
+    perspective: 1200px;
+
+    --parallax-x: 0px;
+    --parallax-y: 0px;
+}
+
+.vtb-auth-campaign-image {
+    position: absolute;
+    inset: -4%;
+    width: 108%;
+    height: 108%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -3;
+
+    transform: translate3d(
+        var(--parallax-x),
+        var(--parallax-y),
+        0
+    );
+
+    transition: transform 0.65s var(--auth-ease);
+
+    animation: vtbCampaignReveal 1.6s var(--auth-ease) both;
+}
+
+.vtb-auth-editorial-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.55),
+            transparent 35%,
+            rgba(0, 0, 0, 0.2) 50%,
+            rgba(0, 0, 0, 0.85) 100%
+        );
+}
+
+.vtb-auth-editorial::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.08) 48%,
+        transparent 75%
+    );
+
+    transform: translateX(-100%);
+    animation: vtbEditorialLight 2.4s 0.5s ease-out both;
+}
+
+.vtb-auth-editorial-top {
+    position: absolute;
+    top: 36px;
+    left: 40px;
+    right: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    animation: vtbFadeDown 0.9s 0.2s both;
+}
+
+.vtb-auth-editorial-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vtb-auth-editorial-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.vtb-auth-editorial-brand span {
+    max-width: 100px;
+    font-size: 9px;
+    line-height: 1.6;
+    letter-spacing: 2px;
+}
+
+.vtb-auth-edition {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: right;
+}
+
+.vtb-auth-editorial-content {
+    position: absolute;
+    left: clamp(28px, 5vw, 85px);
+    right: clamp(28px, 5vw, 85px);
+    bottom: 13%;
+}
+
+.vtb-auth-eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #806b4d;
+}
+
+.vtb-auth-editorial-content .vtb-auth-eyebrow {
+    color: #e1c9a4;
+    animation: vtbFadeUp 0.9s 0.3s both;
+}
+
+.vtb-auth-editorial-content h2 {
+    margin: 20px 0;
+
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: clamp(55px, 6.4vw, 110px);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -4px;
+
+    animation: vtbEditorialTitle 1.2s 0.35s both;
+}
+
+.vtb-auth-editorial-content h2 em {
+    font-weight: 400;
+    color: #e5d6bf;
+}
+
+.vtb-auth-editorial-content p {
+    max-width: 340px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.8);
+
+    animation: vtbFadeUp 0.9s 0.65s both;
+}
+
+.vtb-auth-editorial-line {
+    width: 75px;
+    height: 1px;
+    margin: 28px 0 18px;
+    background: var(--auth-gold);
+
+    transform-origin: left;
+    animation: vtbLineReveal 1s 0.8s both;
+}
+
+.vtb-auth-editorial-caption {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.7);
+
+    animation: vtbFadeUp 0.8s 0.9s both;
+}
+
+.vtb-auth-editorial-bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 40px;
+    right: 40px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.65);
+
+    animation: vtbFadeUp 0.8s 1s both;
+}
+
+
+/* =========================================================
+   AUTHENTICATION PANEL
+========================================================= */
+
+.vtb-auth-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 30px 45px 24px;
+    background: var(--auth-ivory);
+}
+
+.vtb-auth-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    animation: vtbFadeDown 0.7s both;
+}
+
+.vtb-auth-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.vtb-auth-back svg {
+    transition: transform 0.3s ease;
+}
+
+.vtb-auth-header-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--auth-muted);
+    text-align: right;
+}
+
+.vtb-auth-content {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 0;
+}
+
+.vtb-auth-form-container {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+}
+
+.vtb-auth-logo {
+    display: inline-flex;
+    margin-bottom: 28px;
+
+    animation: vtbLogoReveal 0.8s both;
+}
+
+.vtb-auth-logo img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+}
+
+.vtb-auth-heading {
+    margin-bottom: 30px;
+
+    animation: vtbFadeUp 0.8s 0.1s both;
+}
+
+.vtb-auth-heading h1 {
+    margin: 12px 0 14px;
+
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: clamp(40px, 4vw, 58px);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -2px;
+}
+
+.vtb-auth-heading p {
+    margin: 0;
+    color: var(--auth-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   GOOGLE BUTTON
+========================================================= */
+
+.vtb-auth-google {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 56px;
+    padding: 15px;
+
+    border: 1px solid var(--auth-border);
+    background: #fff;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s var(--auth-ease),
+        box-shadow 0.3s ease;
+
+    animation: vtbFadeUp 0.7s 0.2s both;
+}
+
+.vtb-auth-google:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.vtb-auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+
+    animation: vtbFadeUp 0.7s 0.25s both;
+}
+
+.vtb-auth-divider span {
+    flex: 1;
+    height: 1px;
+    background: var(--auth-border);
+}
+
+.vtb-auth-divider p {
+    margin: 0;
+    color: var(--auth-muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   FORM FIELDS
+========================================================= */
+
+.vtb-auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.vtb-auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    animation: vtbFadeUp 0.7s both;
+    animation-delay: calc(
+        0.3s + var(--field-index, 0) * 0.065s
+    );
+}
+
+.vtb-auth-field:nth-child(2) {
+    --field-index: 1;
+}
+
+.vtb-auth-field:nth-child(3) {
+    --field-index: 2;
+}
+
+.vtb-auth-field:nth-child(4) {
+    --field-index: 3;
+}
+
+.vtb-auth-field:nth-child(5) {
+    --field-index: 4;
+}
+
+.vtb-auth-field:nth-child(6) {
+    --field-index: 5;
+}
+
+.vtb-auth-field label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.vtb-auth-field label small {
+    color: var(--auth-muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.vtb-auth-field input {
+    width: 100%;
+    min-width: 0;
+    height: 56px;
+
+    padding: 0 17px;
+    border: 1px solid var(--auth-border);
+    border-radius: 0;
+
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--auth-black);
+
+    font-size: 16px;
+    outline: none;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.vtb-auth-field input::placeholder {
+    color: #83817c;
+    font-size: 13px;
+}
+
+.vtb-auth-field input:focus {
+    background: #fff;
+    border-color: #8c7046;
+    box-shadow: 0 0 0 3px rgba(197, 165, 114, 0.15);
+}
+
+.vtb-auth-field input[aria-invalid="true"] {
+    border-color: #b43e3e;
+}
+
+.vtb-auth-field-hint {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--auth-muted);
+}
+
+
+/* =========================================================
+   PASSWORD VISIBILITY
+========================================================= */
+
+.vtb-auth-password {
+    position: relative;
+}
+
+.vtb-auth-password input {
+    padding-right: 72px;
+}
+
+.vtb-auth-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+
+    transform: translateY(-50%);
+
+    border: 0;
+    background: transparent;
+    color: var(--auth-muted);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.vtb-auth-password-toggle[aria-pressed="true"] {
+    color: #806b4d;
+}
+
+
+/* =========================================================
+   PASSWORD STRENGTH
+========================================================= */
+
+.vtb-auth-strength {
+    margin-top: 3px;
+}
+
+.vtb-auth-strength-bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.vtb-auth-strength-bars span {
+    height: 3px;
+    background: #ddd9d1;
+
+    transition: background 0.3s ease;
+}
+
+.vtb-auth-strength[data-level="1"] span.is-filled {
+    background: #c84b4b;
+}
+
+.vtb-auth-strength[data-level="2"] span.is-filled {
+    background: #bd852c;
+}
+
+.vtb-auth-strength[data-level="3"] span.is-filled {
+    background: #769a52;
+}
+
+.vtb-auth-strength[data-level="4"] span.is-filled {
+    background: #287a50;
+}
+
+.vtb-auth-strength p,
+#vtb-password-match {
+    margin: 7px 0 0;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+#vtb-password-match.is-match {
+    color: #287a50;
+}
+
+#vtb-password-match.is-mismatch {
+    color: #a52e2e;
+}
+
+
+/* =========================================================
+   CHECKBOXES AND LINKS
+========================================================= */
+
+.vtb-auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    animation: vtbFadeUp 0.7s 0.5s both;
+}
+
+.vtb-auth-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.vtb-auth-checkbox input {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--auth-black);
+}
+
+.vtb-auth-terms {
+    align-items: flex-start;
+    animation: vtbFadeUp 0.7s 0.5s both;
+}
+
+.vtb-auth-terms input {
+    margin-top: 2px;
+}
+
+.vtb-auth-text-link {
+    position: relative;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.vtb-auth-text-link::after,
+.vtb-auth-switch a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+
+/* =========================================================
+   PREMIUM SUBMIT BUTTON
+========================================================= */
+
+.vtb-auth-submit {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 58px;
+    padding: 18px 22px;
+
+    border: 1px solid var(--auth-black);
+    background: var(--auth-black);
+    color: #fff;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s var(--auth-ease),
+        box-shadow 0.3s ease;
+
+    animation: vtbFadeUp 0.7s 0.55s both;
+}
+
+.vtb-auth-submit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.18) 50%,
+        transparent 80%
+    );
+
+    transform: translateX(-120%);
+
+    animation: vtbButtonShine 1.5s 1.2s both;
+}
+
+.vtb-auth-submit svg {
+    flex-shrink: 0;
+    transition: transform 0.3s var(--auth-ease);
+}
+
+.vtb-auth-submit:active {
+    transform: scale(0.98);
+}
+
+.vtb-auth-submit:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.vtb-auth-secondary-button {
+    width: 100%;
+    min-height: 52px;
+    border: 1px solid var(--auth-border);
+    background: transparent;
+    color: var(--auth-black);
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: background 0.3s ease;
+}
+
+.vtb-auth-logout-form {
+    margin-top: 12px;
+}
+
+
+/* =========================================================
+   PAGE SWITCH
+========================================================= */
+
+.vtb-auth-switch {
+    margin-top: 27px;
+    text-align: center;
+
+    animation: vtbFadeUp 0.7s 0.65s both;
+}
+
+.vtb-auth-switch p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--auth-muted);
+}
+
+.vtb-auth-switch a {
+    position: relative;
+    margin-left: 4px;
+    font-weight: 600;
+    color: var(--auth-black);
+}
+
+
+/* =========================================================
+   BRAND SIGNATURE
+========================================================= */
+
+.vtb-auth-signature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid var(--auth-border);
+
+    animation: vtbFadeUp 0.7s 0.75s both;
+}
+
+.vtb-auth-signature span {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 34px;
+    font-style: italic;
+    line-height: 1;
+}
+
+.vtb-auth-signature p {
+    margin: 0;
+    color: var(--auth-muted);
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   VERIFICATION & RECOVERY
+========================================================= */
+
+.vtb-auth-feature-icon {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 25px;
+
+    border: 1px solid var(--auth-border);
+    background: #ede9e1;
+
+    animation: vtbIconReveal 0.9s var(--auth-ease) both;
+}
+
+.vtb-auth-mail-icon svg {
+    animation: vtbMailFloat 1.4s 0.9s ease-in-out 2;
+}
+
+.vtb-auth-verification-card {
+    margin-bottom: 25px;
+    padding: 22px;
+
+    border: 1px solid var(--auth-border);
+    border-left: 3px solid var(--auth-gold);
+    background: rgba(255, 255, 255, 0.6);
+
+    animation: vtbFadeUp 0.8s 0.25s both;
+}
+
+.vtb-auth-verification-card > span {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--auth-muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.vtb-auth-verification-card strong {
+    display: block;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.vtb-auth-verification-card p {
+    margin: 12px 0 0;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--auth-muted);
+}
+
+
+/* =========================================================
+   ALERT MESSAGES
+========================================================= */
+
+.vtb-auth-alert {
+    padding: 15px 17px;
+    margin-bottom: 22px;
+
+    border: 1px solid transparent;
+    border-left-width: 3px;
+
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+
+    animation: vtbFadeUp 0.4s both;
+}
+
+.vtb-auth-alert strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.vtb-auth-alert ul {
+    margin: 5px 0 0;
+    padding-left: 18px;
+    list-style: disc;
+}
+
+.vtb-auth-alert a {
+    display: inline-block;
+    margin-top: 8px;
+    text-decoration: underline;
+}
+
+.vtb-auth-alert-success {
+    color: #225b3a;
+    background: #edf5ed;
+    border-color: #92b69c;
+}
+
+.vtb-auth-alert-warning {
+    color: #76551e;
+    background: #fbf4e5;
+    border-color: #c5a572;
+}
+
+.vtb-auth-alert-error {
+    color: #9d3030;
+    background: #fbefef;
+    border-color: #d79898;
+}
+
+
+/* =========================================================
+   AUTHENTICATION FOOTER
+========================================================= */
+
+.vtb-auth-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    color: var(--auth-muted);
+    font-size: 10px;
+}
+
+.vtb-auth-secure {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+
+/* =========================================================
+   BRANDED LOADING OVERLAY
+========================================================= */
+
+.vtb-auth-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: grid;
+    place-items: center;
+    padding: 25px;
+
+    background: rgba(15, 15, 15, 0.88);
+    color: #fff;
+
+    animation: vtbOverlayIn 0.25s ease both;
+}
+
+.vtb-auth-loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.vtb-auth-loader-content img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+
+    animation: vtbLoaderPulse 1.5s ease-in-out infinite;
+}
+
+.vtb-auth-loader-progress {
+    position: relative;
+    overflow: hidden;
+    width: 120px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.vtb-auth-loader-progress span {
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: var(--auth-gold);
+
+    animation: vtbLoadingProgress 1.2s ease-in-out infinite;
+}
+
+.vtb-auth-loader-content p {
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.vtb-auth-page.is-auth-loading {
+    cursor: wait;
+}
+
+
+/* =========================================================
+   DESKTOP HOVER EFFECTS
+========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .vtb-auth-back:hover svg {
+        transform: translateX(-5px);
+    }
+
+    .vtb-auth-google:hover {
+        border-color: #99948a;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .vtb-auth-submit:hover:not(:disabled) {
+        background: #292929;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .vtb-auth-submit:hover svg {
+        transform: translateX(5px);
+    }
+
+    .vtb-auth-text-link:hover::after,
+    .vtb-auth-switch a:hover::after {
+        transform: scaleX(0);
+    }
+
+    .vtb-auth-secondary-button:hover {
+        background: #e9e5de;
+    }
+}
+
+
+/* =========================================================
+   ANIMATION KEYFRAMES
+========================================================= */
+
+@keyframes vtbCampaignReveal {
+    from {
+        opacity: 0;
+        scale: 1.13;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes vtbEditorialLight {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes vtbFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes vtbFadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes vtbEditorialTitle {
+    from {
+        opacity: 0;
+        transform: translateY(35px) rotateX(-8deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+    }
+}
+
+@keyframes vtbLineReveal {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes vtbLogoReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes vtbIconReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.85) rotate(-8deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes vtbMailFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes vtbButtonShine {
+    from {
+        transform: translateX(-120%);
+    }
+
+    to {
+        transform: translateX(120%);
+    }
+}
+
+@keyframes vtbOverlayIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes vtbLoaderPulse {
+    0%, 100% {
+        opacity: 0.7;
+        transform: scale(0.96);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes vtbLoadingProgress {
+    from {
+        transform: translateX(-110%);
+    }
+
+    to {
+        transform: translateX(330%);
+    }
+}
+
+
+/* =========================================================
+   TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .vtb-auth-shell {
+        grid-template-columns: 44% 56%;
+    }
+
+    .vtb-auth-main {
+        padding: 25px 30px;
+    }
+
+    .vtb-auth-editorial-top,
+    .vtb-auth-editorial-bottom {
+        left: 25px;
+        right: 25px;
+    }
+
+    .vtb-auth-editorial-content h2 {
+        font-size: clamp(48px, 6vw, 75px);
+        letter-spacing: -2px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE CINEMATIC EXPERIENCE
+========================================================= */
+
+@media (max-width: 760px) {
+
+    .vtb-auth-shell {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .vtb-auth-editorial {
+        position: relative;
+        top: auto;
+        width: 100%;
+        height: 290px;
+        min-height: 290px;
+        max-height: none;
+    }
+
+    .vtb-auth-campaign-image {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-position: center 40%;
+        transform: none;
+
+        animation: vtbCampaignReveal 1.2s var(--auth-ease) both;
+    }
+
+    .vtb-auth-editorial-top {
+        top: 18px;
+        left: 22px;
+        right: 22px;
+    }
+
+    .vtb-auth-editorial-brand img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .vtb-auth-editorial-brand span {
+        font-size: 7px;
+        letter-spacing: 1.3px;
+    }
+
+    .vtb-auth-edition {
+        font-size: 7px;
+        letter-spacing: 1.3px;
+    }
+
+    .vtb-auth-editorial-content {
+        left: 25px;
+        right: 25px;
+        bottom: 28px;
+    }
+
+    .vtb-auth-editorial-content h2 {
+        font-size: clamp(42px, 10vw, 62px);
+        letter-spacing: -1.8px;
+        margin: 10px 0;
+    }
+
+    .vtb-auth-editorial-content .vtb-auth-eyebrow {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .vtb-auth-editorial-content p {
+        display: none;
+    }
+
+    .vtb-auth-editorial-line {
+        width: 45px;
+        margin: 13px 0 8px;
+    }
+
+    .vtb-auth-editorial-caption {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .vtb-auth-editorial-bottom {
+        display: none;
+    }
+
+    .vtb-auth-main {
+        position: relative;
+        z-index: 2;
+
+        min-height: auto;
+        margin-top: -12px;
+        padding: 25px 24px;
+
+        border-radius: 14px 14px 0 0;
+
+        animation: vtbFadeUp 0.65s both;
+    }
+
+    .vtb-auth-header-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .vtb-auth-content {
+        padding: 32px 0;
+    }
+
+    .vtb-auth-form-container {
+        max-width: 460px;
+    }
+
+    .vtb-auth-logo {
+        margin-bottom: 20px;
+    }
+
+    .vtb-auth-logo img {
+        width: 54px;
+        height: 54px;
+    }
+
+    .vtb-auth-heading {
+        margin-bottom: 24px;
+    }
+
+    .vtb-auth-heading h1 {
+        font-size: clamp(37px, 9vw, 49px);
+        letter-spacing: -1.5px;
+    }
+
+    .vtb-auth-heading p {
+        font-size: 13px;
+    }
+
+    .vtb-auth-form {
+        gap: 18px;
+    }
+
+    .vtb-auth-field input {
+        height: 55px;
+        font-size: 16px;
+    }
+
+    .vtb-auth-submit {
+        min-height: 57px;
+    }
+
+    .vtb-auth-signature {
+        margin-top: 30px;
+    }
+
+    .vtb-auth-footer {
+        padding-top: 18px;
+        border-top: 1px solid var(--auth-border);
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE DEVICES
+========================================================= */
+
+@media (max-width: 370px) {
+
+    .vtb-auth-main {
+        padding: 22px 18px;
+    }
+
+    .vtb-auth-editorial {
+        height: 255px;
+        min-height: 255px;
+    }
+
+    .vtb-auth-editorial-content {
+        left: 20px;
+        right: 20px;
+    }
+
+    .vtb-auth-editorial-top {
+        left: 18px;
+        right: 18px;
+    }
+
+    .vtb-auth-edition {
+        display: none;
+    }
+
+    .vtb-auth-heading h1 {
+        font-size: 35px;
+    }
+
+    .vtb-auth-divider {
+        gap: 8px;
+    }
+
+    .vtb-auth-divider p {
+        font-size: 8px;
+    }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vtb-auth-page *,
+    .vtb-auth-page *::before,
+    .vtb-auth-page *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .vtb-auth-campaign-image {
+        transform: none !important;
+        scale: 1 !important;
+    }
+
+    .vtb-auth-editorial::after,
+    .vtb-auth-submit::before {
+        display: none;
+    }
+}

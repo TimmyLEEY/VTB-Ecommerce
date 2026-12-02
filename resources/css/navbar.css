@@ -1,0 +1,1175 @@
+
+/* ==========================================
+   VTB GLOBAL NAVIGATION
+========================================== */
+
+.vtb-global-header {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    color: #101010;
+}
+
+.vtb-announcement {
+    background: #101010;
+    color: rgba(255, 255, 255, .85);
+    text-align: center;
+    padding: 11px 15px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.vtb-navbar {
+    position: relative;
+    background: rgba(246, 245, 242, .97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, .09);
+}
+
+.vtb-navbar-inner {
+    max-width: 1600px;
+    height: 80px;
+    padding: 0 4%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+/* BRAND */
+
+.vtb-navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-shrink: 0;
+    text-decoration: none;
+    color: #101010;
+}
+
+.vtb-navbar-brand img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    background: #000;
+}
+
+.vtb-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.vtb-brand-name {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    line-height: 1;
+}
+
+.vtb-brand-tagline {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #777;
+}
+
+/* DESKTOP NAVIGATION */
+
+.vtb-desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.5vw, 38px);
+}
+
+.vtb-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    color: #454545;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color .25s ease;
+}
+
+.vtb-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 4px;
+    height: 1px;
+    width: 100%;
+    background: #101010;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .3s ease;
+}
+
+.vtb-nav-link:hover,
+.vtb-nav-link.is-active {
+    color: #101010;
+}
+
+.vtb-nav-link:hover::after,
+.vtb-nav-link.is-active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* NAVIGATION ICONS */
+
+.vtb-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.vtb-nav-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #101010;
+    cursor: pointer;
+    transition: opacity .25s ease;
+}
+
+.vtb-nav-icon:hover {
+    opacity: .55;
+}
+
+.vtb-nav-icon svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.vtb-nav-icon:focus-visible,
+.vtb-nav-link:focus-visible,
+.vtb-mobile-link:focus-visible {
+    outline: 2px solid #101010;
+    outline-offset: 5px;
+}
+
+.vtb-coming-soon {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.vtb-nav-counter {
+    position: absolute;
+    top: 0;
+    right: -8px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    border-radius: 50px;
+    background: #101010;
+    color: white;
+    font-size: 9px;
+    line-height: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.vtb-nav-counter[hidden] {
+    display: none;
+}
+
+/* MOBILE MENU BUTTON */
+
+.vtb-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.vtb-menu-toggle span {
+    width: 22px;
+    height: 1.5px;
+    background: #101010;
+    transition: transform .3s ease;
+}
+
+.vtb-menu-toggle.is-open span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+}
+
+.vtb-menu-toggle.is-open span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+}
+
+/* MOBILE MENU */
+
+.vtb-mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #f6f5f2;
+    border-bottom: 1px solid #deddd9;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: opacity .3s ease,
+                transform .3s ease,
+                visibility .3s ease;
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+}
+
+.vtb-mobile-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.vtb-mobile-menu-inner {
+    padding: 30px 6% 40px;
+}
+
+.vtb-menu-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.vtb-mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 0;
+    border-bottom: 1px solid #deddd9;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -1px;
+    color: #101010;
+    text-decoration: none;
+}
+
+.vtb-mobile-link.is-active {
+    font-style: italic;
+}
+
+.vtb-mobile-arrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    color: #777;
+}
+
+.vtb-mobile-menu-footer {
+    margin-top: 30px;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 2;
+}
+
+/* OVERLAY */
+
+.vtb-nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .4);
+    z-index: 89;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease,
+                visibility .3s ease;
+}
+
+.vtb-nav-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* NOTIFICATIONS */
+
+.vtb-nav-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translate(-50%, 15px);
+    background: #101010;
+    color: white;
+    padding: 15px 25px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    text-align: center;
+    max-width: 90vw;
+    z-index: 250;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: .3s ease;
+}
+
+.vtb-nav-toast.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* TABLETS AND MOBILE */
+
+@media (max-width: 1023px) {
+
+    .vtb-desktop-nav {
+        display: none;
+    }
+
+    .vtb-menu-toggle {
+        display: inline-flex;
+    }
+
+    .vtb-mobile-menu {
+        display: block;
+    }
+
+    .vtb-navbar-inner {
+        height: 72px;
+        padding: 0 5%;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .vtb-announcement {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+        padding: 10px 12px;
+    }
+
+    .vtb-navbar-inner {
+        height: 66px;
+        gap: 12px;
+    }
+
+    .vtb-navbar-brand img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .vtb-brand-text {
+        display: none;
+    }
+
+    .vtb-nav-actions {
+        gap: 15px;
+    }
+
+    .vtb-nav-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .vtb-account-icon {
+        display: none;
+    }
+
+    .vtb-mobile-link {
+        font-size: 28px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vtb-global-header *,
+    .vtb-nav-overlay,
+    .vtb-nav-toast {
+        transition: none !important;
+    }
+
+}
+
+
+/* ==========================================
+   VTB SHOPPING BAG NAVIGATION
+========================================== */
+
+.vtb-global-header .vtb-cart-icon {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #171717;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        color .25s ease,
+        background .25s ease;
+
+}
+
+.vtb-global-header .vtb-cart-icon:hover {
+
+    color: #a48a65;
+
+}
+
+.vtb-global-header .vtb-cart-icon.is-active {
+
+    background: rgba(0, 0, 0, .05);
+
+}
+
+
+/* ==========================================
+   SHOPPING BAG COUNTER
+========================================== */
+
+#vtb-navbar-cart-count {
+
+    position: absolute;
+
+    top: 0;
+
+    right: -3px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 17px;
+
+    height: 17px;
+
+    padding: 0 4px;
+
+    border: 1px solid #f6f5f2;
+
+    border-radius: 20px;
+
+    background: #171717;
+
+    color: #fff;
+
+    font-family: var(--font-body);
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    line-height: 1;
+
+    font-variant-numeric: tabular-nums;
+
+    pointer-events: none;
+
+}
+
+#vtb-navbar-cart-count.is-empty {
+
+    background: #e3e1dc;
+
+    color: #777771;
+
+}
+
+.vtb-global-header .vtb-nav-counter[hidden],
+
+.vtb-global-header .vtb-mobile-cart-count[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ==========================================
+   COUNTER ANIMATION
+========================================== */
+
+#vtb-navbar-cart-count.is-count-updated {
+
+    animation: vtbCartCountUpdate .4s ease;
+
+}
+
+@keyframes vtbCartCountUpdate {
+
+    0% {
+
+        transform: scale(1);
+
+    }
+
+    40% {
+
+        transform: scale(1.35);
+
+    }
+
+    75% {
+
+        transform: scale(.95);
+
+    }
+
+    100% {
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE SHOPPING BAG COUNT
+========================================== */
+
+.vtb-mobile-cart-count {
+
+    display: inline-block;
+
+    margin-left: 6px;
+
+    color: #a48a65;
+
+    font-family: var(--font-body);
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    vertical-align: middle;
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 767px) {
+
+    #vtb-navbar-cart-count {
+
+        top: -1px;
+
+        right: -2px;
+
+        min-width: 16px;
+
+        height: 16px;
+
+        font-size: 8px;
+
+    }
+
+    .vtb-global-header .vtb-cart-icon {
+
+        flex-shrink: 0;
+
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.vtb-global-header .vtb-cart-icon:focus-visible {
+
+    outline: 2px solid #a48a65;
+
+    outline-offset: 4px;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #vtb-navbar-cart-count.is-count-updated {
+
+        animation: none;
+
+    }
+
+    .vtb-global-header .vtb-cart-icon {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* =========================================================
+   VTB — PREMIUM CUSTOMER ACCOUNT NAVIGATION
+========================================================= */
+
+.vtb-account-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.vtb-global-header .vtb-account-icon {
+    display: inline-flex;
+    position: relative;
+    color: #101010;
+    transition:
+        color .3s ease,
+        background .3s ease;
+}
+
+.vtb-account-wrapper.is-open .vtb-account-icon,
+.vtb-account-icon.is-active {
+    color: #806b4d;
+}
+
+.vtb-nav-account-indicator {
+    position: absolute;
+    top: 2px;
+    right: -3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid #f6f5f2;
+    background: #a48a65;
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   ACCOUNT DROPDOWN CONTAINER
+========================================================= */
+
+.vtb-nav-account-dropdown {
+    position: absolute;
+    top: calc(100% + 22px);
+    right: -45px;
+    z-index: 110;
+
+    width: 330px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 140px);
+
+    padding: 25px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: #fff;
+    color: #101010;
+
+    border: 1px solid #dedbd4;
+    border-top: 2px solid #b49a72;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, .08),
+        0 35px 80px rgba(0, 0, 0, .06);
+
+    transform-origin: top right;
+
+    animation: vtbAccountDropdownEnter
+        .35s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.vtb-nav-account-dropdown[hidden] {
+    display: none !important;
+}
+
+.vtb-nav-account-dropdown a {
+    text-decoration: none;
+}
+
+.vtb-nav-account-dropdown a:focus-visible,
+.vtb-nav-account-dropdown button:focus-visible,
+.vtb-mobile-signout:focus-visible {
+    outline: 2px solid #806b4d;
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   CUSTOMER IDENTITY
+========================================================= */
+
+.vtb-nav-member,
+.vtb-mobile-member {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.vtb-nav-member {
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e6e3dd;
+}
+
+.vtb-nav-member-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+
+    background: #eee8de;
+    color: #806b4d;
+    border-radius: 50%;
+
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 27px;
+    font-weight: 400;
+
+    animation: vtbAccountAvatarEnter .5s both;
+}
+
+.vtb-nav-member-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.vtb-nav-member-info > span {
+    color: #806b4d;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.vtb-nav-member-info strong {
+    color: #101010;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.vtb-nav-member-info small {
+    color: #777;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   ACCOUNT LINKS
+========================================================= */
+
+.vtb-nav-account-links {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 13px 0;
+}
+
+.vtb-nav-account-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    min-height: 44px;
+    padding: 12px 10px;
+
+    color: #353535;
+    font-size: 12px;
+    font-weight: 500;
+
+    transition:
+        background .25s ease,
+        color .25s ease;
+}
+
+.vtb-nav-account-link > span:last-child {
+    color: #a48a65;
+    font-size: 15px;
+    transition: transform .3s ease;
+}
+
+.vtb-nav-account-link.is-active {
+    background: #eee9e0;
+    color: #59482f;
+}
+
+.vtb-nav-account-divider {
+    height: 1px;
+    background: #e6e3dd;
+    margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   EMAIL VERIFICATION NOTICE
+========================================================= */
+
+.vtb-nav-verification-notice {
+    padding: 15px;
+    margin: 15px 0;
+
+    background: #f6f0e4;
+    border: 1px solid #e6d9c2;
+
+    font-size: 11px;
+    line-height: 1.8;
+    color: #72582e;
+}
+
+.vtb-nav-verification-notice p {
+    margin: 0 0 10px;
+}
+
+.vtb-nav-verification-notice a {
+    color: #72582e;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   SIGN OUT
+========================================================= */
+
+.vtb-nav-logout-form {
+    margin: 0;
+}
+
+.vtb-nav-logout-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 10px;
+
+    border: 0;
+    background: transparent;
+    color: #9a4545;
+
+    font-family: inherit;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+
+    transition: background .25s ease;
+}
+
+.vtb-nav-logout-button:disabled,
+.vtb-mobile-signout:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+
+/* =========================================================
+   GUEST EXPERIENCE
+========================================================= */
+
+.vtb-nav-guest {
+    padding-top: 5px;
+}
+
+.vtb-nav-account-eyebrow {
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #806b4d;
+}
+
+.vtb-nav-guest h2 {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 35px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin: 15px 0;
+}
+
+.vtb-nav-guest h2 em {
+    display: block;
+    font-weight: 400;
+    color: #806b4d;
+}
+
+.vtb-nav-guest p {
+    margin: 0 0 22px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.vtb-nav-account-primary,
+.vtb-nav-account-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    width: 100%;
+    min-height: 46px;
+    padding: 13px 15px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    border: 1px solid #101010;
+
+    transition:
+        background .3s ease,
+        color .3s ease;
+}
+
+.vtb-nav-account-primary {
+    justify-content: space-between;
+    background: #101010;
+    color: #fff;
+}
+
+.vtb-nav-account-secondary {
+    margin-top: 10px;
+    background: transparent;
+    color: #101010;
+}
+
+
+/* =========================================================
+   BRAND SIGNATURE
+========================================================= */
+
+.vtb-nav-account-signature {
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid #e6e3dd;
+
+    text-align: center;
+    color: #888;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   MOBILE ACCOUNT SECTION
+========================================================= */
+
+.vtb-mobile-account-section {
+    margin-top: 20px;
+    padding-top: 5px;
+}
+
+.vtb-mobile-member {
+    padding: 15px 0;
+}
+
+.vtb-mobile-signout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 48px;
+    padding: 15px 0;
+
+    border: 0;
+    border-bottom: 1px solid #deddd9;
+
+    background: transparent;
+    color: #9a4545;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   DESKTOP HOVER INTERACTIONS
+========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .vtb-nav-account-link:hover {
+        background: #f6f3ed;
+        color: #806b4d;
+    }
+
+    .vtb-nav-account-link:hover > span:last-child {
+        transform: translate(3px, -3px);
+    }
+
+    .vtb-nav-account-primary:hover {
+        background: #3c352b;
+    }
+
+    .vtb-nav-account-secondary:hover {
+        background: #eee9e0;
+    }
+
+    .vtb-nav-logout-button:hover {
+        background: #fbf0f0;
+    }
+
+}
+
+
+/* =========================================================
+   CINEMATIC DROPDOWN ANIMATIONS
+========================================================= */
+
+@keyframes vtbAccountDropdownEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+@keyframes vtbAccountAvatarEnter {
+
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================================================
+   TABLET AND MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 1023px) {
+
+    .vtb-nav-account-dropdown {
+        right: -90px;
+        top: calc(100% + 18px);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    /* Keep the customer account icon visible. */
+
+    .vtb-global-header .vtb-account-icon {
+        display: inline-flex;
+    }
+
+    .vtb-account-wrapper {
+        position: static;
+    }
+
+    .vtb-nav-account-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 12px;
+        right: 12px;
+
+        width: auto;
+        max-width: none;
+        max-height: calc(100dvh - 125px);
+
+        padding: 23px;
+
+        transform-origin: top center;
+    }
+
+    .vtb-nav-actions {
+        gap: 12px;
+    }
+
+    .vtb-global-header .vtb-nav-icon {
+        min-height: 44px;
+        width: 28px;
+    }
+
+    .vtb-nav-guest h2 {
+        font-size: 32px;
+    }
+
+    .vtb-nav-account-indicator {
+        top: 7px;
+        right: 0;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .vtb-nav-actions {
+        gap: 8px;
+    }
+
+    .vtb-navbar-inner {
+        gap: 8px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vtb-nav-account-dropdown,
+    .vtb-nav-member-avatar {
+        animation: none !important;
+    }
+
+    .vtb-nav-account-dropdown *,
+    .vtb-nav-account-icon {
+        transition: none !important;
+    }
+
+}
+

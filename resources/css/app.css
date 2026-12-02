@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+@import 'tailwindcss';
+@import './navbar.css';
+@import './footer.css';
+@import "./wishlist.css";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-display: 'Bodoni Moda', Georgia, serif;
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+    --font-heading: 'Bodoni Moda', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    --vtb-black: #101010;
+    --vtb-ivory: #f6f5f2;
+    --vtb-silver: #a5a5a5;
+    --vtb-border: #deddd9;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

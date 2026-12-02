@@ -1,0 +1,560 @@
+
+/* ==========================================
+   VTB GLOBAL FOOTER
+========================================== */
+
+.vtb-footer {
+    --footer-background: #101010;
+    --footer-text: #f6f5f2;
+    --footer-muted: #a5a5a5;
+    --footer-border: rgba(255, 255, 255, .13);
+
+    position: relative;
+    background: var(--footer-background);
+    color: var(--footer-text);
+    font-family: var(--font-body, 'DM Sans', sans-serif);
+    overflow: hidden;
+}
+
+.vtb-footer,
+.vtb-footer * {
+    box-sizing: border-box;
+}
+
+.vtb-footer-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+
+/* ==========================================
+   NEWSLETTER
+========================================== */
+
+.vtb-footer-newsletter {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 80px;
+    padding: 95px 0;
+    border-bottom: 1px solid var(--footer-border);
+}
+
+.vtb-footer-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #b5b5b5;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.vtb-footer-eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+}
+
+.vtb-newsletter-content h2 {
+    font-family: var(--font-heading, 'Bodoni Moda', Georgia, serif);
+    font-size: clamp(42px, 5.5vw, 86px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -.045em;
+    margin: 25px 0;
+    color: #f6f5f2;
+}
+
+.vtb-newsletter-content h2 em {
+    font-weight: 400;
+    color: #a5a5a5;
+}
+
+.vtb-newsletter-content p {
+    max-width: 430px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.9;
+    color: var(--footer-muted);
+}
+
+.vtb-newsletter-area {
+    width: 100%;
+    max-width: 490px;
+    justify-self: end;
+}
+
+.vtb-newsletter-form label {
+    display: block;
+    margin-bottom: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #f6f5f2;
+}
+
+.vtb-newsletter-input {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #666;
+    transition: border-color .3s ease;
+}
+
+.vtb-newsletter-input:focus-within {
+    border-color: #fff;
+}
+
+.vtb-newsletter-input input {
+    width: 100%;
+    min-width: 0;
+    padding: 20px 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.vtb-newsletter-input input::placeholder {
+    color: #888;
+}
+
+.vtb-newsletter-input button {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: #f6f5f2;
+    color: #101010;
+    cursor: pointer;
+    transition: background .3s ease,
+                transform .3s ease;
+}
+
+.vtb-newsletter-input button:hover {
+    background: #c8c8c8;
+    transform: rotate(-12deg);
+}
+
+.vtb-newsletter-input button svg {
+    width: 22px;
+    height: 22px;
+}
+
+.vtb-newsletter-note {
+    color: #999;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 16px;
+}
+
+.vtb-newsletter-message {
+    display: none;
+    margin-top: 18px;
+    color: #d5d5d5;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.vtb-newsletter-message.is-visible {
+    display: block;
+}
+
+
+/* ==========================================
+   MAIN FOOTER GRID
+========================================== */
+
+.vtb-footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 45px;
+    padding: 75px 0;
+}
+
+.vtb-footer-main > * {
+    min-width: 0;
+}
+
+
+/* ==========================================
+   BRAND
+========================================== */
+
+.vtb-footer-logo {
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.vtb-footer-logo img {
+    display: block;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    background: #000;
+}
+
+.vtb-footer-brand h3 {
+    font-family: var(--font-heading, 'Bodoni Moda', Georgia, serif);
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -.5px;
+    margin-bottom: 16px;
+}
+
+.vtb-footer-brand p {
+    max-width: 290px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--footer-muted);
+}
+
+.vtb-footer-brand-tagline {
+    display: block;
+    margin-top: 25px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #f6f5f2;
+}
+
+
+/* ==========================================
+   FOOTER LINKS
+========================================== */
+
+.vtb-footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+}
+
+.vtb-footer-column h4 {
+    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #f6f5f2;
+}
+
+.vtb-footer .vtb-footer-column a,
+.vtb-footer .vtb-footer-pending {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #a5a5a5;
+    text-decoration: none;
+}
+
+.vtb-footer .vtb-footer-column a {
+    position: relative;
+    transition: color .25s ease;
+}
+
+.vtb-footer .vtb-footer-column a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .3s ease;
+}
+
+.vtb-footer .vtb-footer-column a:hover {
+    color: white;
+}
+
+.vtb-footer .vtb-footer-column a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.vtb-footer-pending {
+    cursor: default;
+    opacity: .65;
+}
+
+
+/* ==========================================
+   SOCIAL MEDIA
+========================================== */
+
+.vtb-footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.vtb-social-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--footer-border);
+    border-radius: 50%;
+    color: #a5a5a5;
+}
+
+.vtb-social-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* ==========================================
+   LARGE BRAND STATEMENT
+========================================== */
+
+.vtb-footer-statement {
+    width: 100%;
+    padding: 25px 0 35px;
+    overflow: hidden;
+    border-top: 1px solid var(--footer-border);
+}
+
+.vtb-footer-statement span {
+    display: block;
+    font-family: var(--font-heading, 'Bodoni Moda', Georgia, serif);
+    font-size: clamp(24px, 5.7vw, 92px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.055em;
+    text-align: center;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, .3);
+}
+
+
+/* ==========================================
+   BOTTOM FOOTER
+========================================== */
+
+.vtb-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 26px 0 30px;
+    border-top: 1px solid var(--footer-border);
+}
+
+.vtb-footer-copyright {
+    font-size: 11px;
+    color: #a5a5a5;
+}
+
+.vtb-footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.vtb-footer .vtb-footer-legal .vtb-footer-pending {
+    font-size: 11px;
+}
+
+.vtb-footer-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #a5a5a5;
+    font-size: 11px;
+}
+
+.vtb-footer-location-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a5a5a5;
+}
+
+.vtb-back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    background: transparent;
+    color: #f6f5f2;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.vtb-back-to-top svg {
+    width: 16px;
+    height: 16px;
+    transition: transform .25s ease;
+}
+
+.vtb-back-to-top:hover svg {
+    transform: translateY(-4px);
+}
+
+.vtb-footer a:focus-visible,
+.vtb-footer button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 5px;
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1023px) {
+
+    .vtb-footer-newsletter {
+        gap: 40px;
+        padding: 75px 0;
+    }
+
+    .vtb-footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 45px 35px;
+    }
+
+    .vtb-footer-bottom {
+        justify-content: flex-start;
+        gap: 20px 35px;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+
+    .vtb-footer-container {
+        padding: 0 6%;
+    }
+
+    .vtb-footer-newsletter {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 65px 0;
+    }
+
+    .vtb-newsletter-content h2 {
+        font-size: clamp(38px, 10vw, 62px);
+        line-height: 1.12;
+        margin: 20px 0;
+    }
+
+    .vtb-newsletter-content p {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .vtb-newsletter-area {
+        max-width: none;
+        justify-self: stretch;
+    }
+
+    .vtb-newsletter-input input {
+        font-size: 16px;
+    }
+
+    .vtb-newsletter-input button {
+        width: 42px;
+        height: 42px;
+    }
+
+    .vtb-footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 20px;
+        padding: 50px 0;
+    }
+
+    .vtb-footer-brand {
+        grid-column: 1 / -1;
+        padding-bottom: 30px;
+        border-bottom: 1px solid var(--footer-border);
+    }
+
+    .vtb-footer-brand p {
+        max-width: 100%;
+    }
+
+    .vtb-footer-logo img {
+        width: 72px;
+        height: 72px;
+    }
+
+    .vtb-footer-column {
+        gap: 14px;
+    }
+
+    .vtb-footer-column h4 {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .vtb-footer .vtb-footer-column a,
+    .vtb-footer .vtb-footer-pending {
+        font-size: 12px;
+    }
+
+    .vtb-footer-main > .vtb-footer-column:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .vtb-footer-statement {
+        padding: 25px 0;
+    }
+
+    .vtb-footer-statement span {
+        font-size: clamp(16px, 5.4vw, 40px);
+        letter-spacing: -.035em;
+    }
+
+    .vtb-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 25px 0 35px;
+    }
+
+    .vtb-footer-legal {
+        gap: 15px;
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vtb-footer * {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}

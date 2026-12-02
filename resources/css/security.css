@@ -1,0 +1,1040 @@
+
+/* ======================================================
+   VTB — ACCOUNT SECURITY
+   Victory Through Belief
+====================================================== */
+
+.vtb-security {
+    --sec-black: #101010;
+    --sec-white: #ffffff;
+    --sec-ivory: #f6f5f2;
+    --sec-gold: #b49a72;
+    --sec-muted: #74736f;
+    --sec-border: #e4e1db;
+    --sec-green: #347653;
+    --sec-red: #a13c36;
+    --sec-ease: cubic-bezier(.16, 1, .3, 1);
+
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+    color: var(--sec-black);
+    font-family: "DM Sans", sans-serif;
+}
+
+.vtb-security *,
+.vtb-security *::before,
+.vtb-security *::after {
+    box-sizing: border-box;
+}
+
+.vtb-security button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.vtb-security button:disabled {
+    cursor: wait;
+    opacity: .6;
+}
+
+.vtb-security button:focus-visible,
+.vtb-security a:focus-visible,
+.vtb-security input:focus-visible {
+    outline: 2px solid #92774f;
+    outline-offset: 4px;
+}
+
+
+/* HERO */
+
+.vtb-sec-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 285px;
+    display: flex;
+    align-items: center;
+    padding: 44px;
+    background: #101010;
+    color: #fff;
+    animation: vtbSecReveal .8s var(--sec-ease) backwards;
+}
+
+.vtb-sec-hero-decoration {
+    position: absolute;
+    z-index: -1;
+    width: 470px;
+    height: 470px;
+    border: 1px solid rgba(180, 154, 114, .22);
+    border-radius: 50%;
+    top: -130px;
+    right: -150px;
+}
+
+.vtb-sec-hero-decoration::before,
+.vtb-sec-hero-decoration::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(180, 154, 114, .12);
+    border-radius: 50%;
+}
+
+.vtb-sec-hero-decoration::before {
+    inset: 35px;
+}
+
+.vtb-sec-hero-decoration::after {
+    inset: 70px;
+}
+
+.vtb-sec-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.vtb-sec-eyebrow,
+.vtb-sec-small-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+.vtb-sec-eyebrow {
+    color: #c4ab85;
+}
+
+.vtb-sec-small-label {
+    color: #8a7455;
+}
+
+.vtb-sec-hero h2 {
+    margin: 15px 0;
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 500;
+    letter-spacing: -2px;
+    line-height: 1.08;
+}
+
+.vtb-sec-hero h2 em {
+    color: #c4ab85;
+    font-weight: 400;
+}
+
+.vtb-sec-hero p {
+    max-width: 470px;
+    color: #c5c2bd;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.vtb-sec-hero-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    color: #c4ab85;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+}
+
+.vtb-sec-hero-label svg {
+    width: 23px;
+    height: 23px;
+}
+
+.vtb-sec-hero-mark {
+    position: absolute;
+    right: 25px;
+    bottom: -60px;
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-style: italic;
+    font-size: 240px;
+    line-height: 1;
+    color: rgba(180, 154, 114, .10);
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* VERIFICATION CARDS */
+
+.vtb-sec-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.vtb-sec-overview-card {
+    min-width: 0;
+    padding: 27px;
+    background: var(--sec-white);
+    border: 1px solid var(--sec-border);
+    transition:
+        border-color .3s ease,
+        transform .4s var(--sec-ease);
+    animation: vtbSecReveal .8s .08s
+        var(--sec-ease) backwards;
+}
+
+.vtb-sec-overview-card:nth-child(2) {
+    animation-delay: .16s;
+}
+
+.vtb-sec-icon {
+    width: 47px;
+    height: 47px;
+    flex: 0 0 47px;
+    display: grid;
+    place-items: center;
+    background: #f3f0e9;
+    color: #91774f;
+}
+
+.vtb-sec-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.vtb-sec-overview-card > .vtb-sec-icon {
+    margin-bottom: 22px;
+}
+
+.vtb-sec-overview-card h3 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 9px 0;
+}
+
+.vtb-sec-overview-card p {
+    color: var(--sec-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    margin: 0 0 17px;
+}
+
+
+/* STATUS INDICATORS */
+
+.vtb-sec-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    padding: 7px 10px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.vtb-sec-status > span,
+.vtb-sec-current > span {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.vtb-sec-status.is-verified {
+    color: #347653;
+    background: #eef5ef;
+}
+
+.vtb-sec-status.is-pending {
+    color: #8b7047;
+    background: #f5f0e6;
+}
+
+.vtb-sec-status.is-neutral {
+    color: #73716c;
+    background: #f3f2ef;
+}
+
+
+/* PANELS */
+
+.vtb-sec-panel {
+    min-width: 0;
+    padding: 30px;
+    background: var(--sec-white);
+    border: 1px solid var(--sec-border);
+    animation: vtbSecReveal .8s .15s
+        var(--sec-ease) backwards;
+}
+
+.vtb-sec-panel-heading {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--sec-border);
+}
+
+.vtb-sec-panel-heading h3 {
+    margin: 9px 0;
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(29px, 3vw, 38px);
+    font-weight: 500;
+    letter-spacing: -.7px;
+    line-height: 1.2;
+}
+
+.vtb-sec-panel-heading p {
+    color: var(--sec-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* AUTHENTICATION SETTINGS */
+
+.vtb-sec-setting {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--sec-border);
+}
+
+.vtb-sec-setting:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.vtb-sec-setting-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.vtb-sec-setting-info h4,
+.vtb-sec-device-info h4,
+.vtb-sec-revoke-all h4,
+.vtb-sec-event h4 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.vtb-sec-setting-info p,
+.vtb-sec-device-info p,
+.vtb-sec-revoke-all p,
+.vtb-sec-event p {
+    color: var(--sec-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.vtb-sec-google {
+    background: #f7f7f7;
+}
+
+.vtb-sec-google svg {
+    width: 24px;
+    height: 24px;
+}
+
+.vtb-sec-coming-soon,
+.vtb-sec-muted {
+    font-size: 11px;
+    color: var(--sec-muted);
+}
+
+
+/* BUTTONS */
+
+.vtb-sec-outline-button,
+.vtb-sec-primary-button {
+    min-height: 43px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 17px;
+    border: 1px solid var(--sec-black);
+    border-radius: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .2px;
+    text-align: center;
+    line-height: 1.5;
+    transition:
+        background .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        transform .3s var(--sec-ease);
+}
+
+.vtb-sec-outline-button {
+    background: transparent;
+    color: var(--sec-black);
+}
+
+.vtb-sec-primary-button {
+    background: var(--sec-black);
+    color: #fff;
+}
+
+.vtb-sec-danger-button {
+    color: var(--sec-red);
+    border-color: #dfc6c2;
+}
+
+.vtb-sec-full-button {
+    width: 100%;
+    min-height: 54px;
+    justify-content: space-between;
+    margin-top: 24px;
+}
+
+.vtb-sec-full-button span {
+    font-size: 21px;
+}
+
+
+/* DEVICES */
+
+.vtb-sec-device-summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 17px 0;
+    font-size: 11px;
+    color: var(--sec-muted);
+}
+
+.vtb-sec-live-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--sec-green);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px #edf4ee;
+}
+
+.vtb-sec-device-list {
+    display: grid;
+    gap: 12px;
+}
+
+.vtb-sec-device {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--sec-border);
+    transition: border-color .3s ease;
+}
+
+.vtb-sec-device.is-current {
+    background: #f9f8f5;
+    border-color: #d9cdb9;
+}
+
+.vtb-sec-device-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.vtb-sec-current {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--sec-green);
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.vtb-sec-device-info small {
+    color: var(--sec-muted);
+    font-size: 10px;
+    display: block;
+    margin-top: 3px;
+    overflow-wrap: anywhere;
+}
+
+.vtb-sec-revoke-all {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 0 0;
+}
+
+.vtb-sec-footnote {
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--sec-muted);
+    margin: 20px 0 0;
+}
+
+
+/* SECURITY ACTIVITY */
+
+.vtb-sec-event {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--sec-border);
+}
+
+.vtb-sec-event:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.vtb-sec-event-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    background: #f4f0e8;
+    border-radius: 50%;
+    color: #92774f;
+}
+
+.vtb-sec-event-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.vtb-sec-event-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.vtb-sec-event-time {
+    color: var(--sec-muted);
+    font-size: 11px;
+    text-align: right;
+}
+
+.vtb-sec-empty {
+    padding: 36px 10px 12px;
+    text-align: center;
+}
+
+.vtb-sec-empty .vtb-sec-icon {
+    margin: 0 auto 16px;
+}
+
+.vtb-sec-empty h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.vtb-sec-empty p {
+    font-size: 12px;
+    color: var(--sec-muted);
+    margin: 0;
+}
+
+
+/* INFORMATION */
+
+.vtb-sec-information {
+    margin-top: 20px;
+    padding: 15px 18px;
+    border-left: 2px solid var(--sec-gold);
+    background: #f5f1e9;
+    color: #71644f;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* DIALOGS */
+
+.vtb-sec-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(500px, calc(100% - 32px));
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    color: var(--sec-black);
+    box-shadow: 0 30px 100px rgba(0, 0, 0, .18);
+}
+
+.vtb-sec-dialog[open] {
+    animation: vtbSecDialogIn .4s
+        var(--sec-ease) both;
+}
+
+.vtb-sec-dialog::backdrop {
+    background: rgba(10, 10, 10, .62);
+    backdrop-filter: blur(5px);
+}
+
+.vtb-sec-dialog-inner {
+    position: relative;
+    padding: 34px;
+}
+
+.vtb-sec-dialog-close {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    color: #101010;
+    font-size: 27px;
+    line-height: 1;
+}
+
+.vtb-sec-dialog h3 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -.7px;
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.vtb-sec-dialog-description {
+    font-size: 13px;
+    color: var(--sec-muted);
+    line-height: 1.8;
+    margin: 0 0 24px;
+}
+
+.vtb-sec-dialog-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+
+/* PASSWORD FIELDS */
+
+.vtb-sec-field {
+    margin-top: 20px;
+}
+
+.vtb-sec-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.vtb-sec-password-input {
+    position: relative;
+}
+
+.vtb-sec-password-input input {
+    width: 100%;
+    height: 52px;
+    padding: 0 70px 0 14px;
+    border: 1px solid #dcd9d2;
+    border-radius: 0;
+    background: #fff;
+    color: var(--sec-black);
+    font-family: inherit;
+    font-size: 16px;
+    transition: border-color .2s ease;
+}
+
+.vtb-sec-password-input input:focus {
+    border-color: #9a8058;
+}
+
+.vtb-sec-password-input button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 64px;
+    height: 52px;
+    background: transparent;
+    border: 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: #8a7455;
+}
+
+.vtb-sec-field-hint,
+.vtb-sec-strength-caption,
+.vtb-sec-match,
+.vtb-sec-error {
+    display: block;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 7px;
+}
+
+.vtb-sec-field-hint,
+.vtb-sec-strength-caption {
+    color: var(--sec-muted);
+}
+
+.vtb-sec-error,
+.vtb-sec-match.is-invalid {
+    color: var(--sec-red);
+}
+
+.vtb-sec-match.is-valid {
+    color: var(--sec-green);
+}
+
+.vtb-sec-strength {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-top: 12px;
+}
+
+.vtb-sec-strength span {
+    height: 3px;
+    background: #e9e6df;
+    transition: background .3s ease;
+}
+
+.vtb-sec-strength[data-level="1"] .is-filled {
+    background: #b65c4c;
+}
+
+.vtb-sec-strength[data-level="2"] .is-filled {
+    background: #c49c53;
+}
+
+.vtb-sec-strength[data-level="3"] .is-filled {
+    background: #8b9a60;
+}
+
+.vtb-sec-strength[data-level="4"] .is-filled {
+    background: #347653;
+}
+
+
+/* PASSWORD CREATION PAGE */
+
+.vtb-sec-back {
+    width: fit-content;
+    color: var(--sec-muted);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.vtb-sec-create-panel {
+    padding: 38px;
+}
+
+.vtb-sec-create-panel > form {
+    max-width: 520px;
+}
+
+.vtb-sec-verified-email {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 24px;
+    padding: 18px;
+    background: #f1f6f1;
+    border: 1px solid #dce8dd;
+}
+
+.vtb-sec-verified-email .vtb-sec-icon {
+    background: #e4eee5;
+    color: var(--sec-green);
+}
+
+.vtb-sec-verified-email strong {
+    color: var(--sec-green);
+    font-size: 13px;
+}
+
+.vtb-sec-verified-email p {
+    font-size: 12px;
+    color: var(--sec-muted);
+    margin: 5px 0 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* BRAND SIGNATURE */
+
+.vtb-sec-closing {
+    text-align: center;
+    padding: 38px 20px;
+    background: #eae4d9;
+    animation: vtbSecReveal .8s
+        var(--sec-ease) backwards;
+}
+
+.vtb-sec-closing > span {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 55px;
+    font-style: italic;
+    color: #a28a65;
+    line-height: 1;
+}
+
+.vtb-sec-closing h3 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 500;
+    margin: 13px 0;
+}
+
+.vtb-sec-closing p {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #85765f;
+    margin: 0;
+}
+
+
+/* DESKTOP INTERACTIONS */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .vtb-sec-overview-card:hover {
+        transform: translateY(-4px);
+        border-color: #b49a72;
+    }
+
+    .vtb-sec-outline-button:hover {
+        background: #101010;
+        color: #fff;
+    }
+
+    .vtb-sec-primary-button:hover {
+        background: #92774f;
+        border-color: #92774f;
+    }
+
+    .vtb-sec-danger-button:hover {
+        background: #a13c36;
+        border-color: #a13c36;
+        color: #fff;
+    }
+
+    .vtb-sec-device:hover {
+        border-color: #b49a72;
+    }
+
+}
+
+
+/* ANIMATIONS */
+
+@keyframes vtbSecReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes vtbSecDialogIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+
+    .vtb-sec-panel {
+        padding: 24px;
+    }
+
+    .vtb-sec-hero {
+        padding: 34px;
+    }
+
+    .vtb-sec-revoke-all {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .vtb-security {
+        gap: 16px;
+    }
+
+    .vtb-sec-hero {
+        padding: 27px 22px;
+        min-height: 265px;
+    }
+
+    .vtb-sec-hero h2 {
+        font-size: 43px;
+        letter-spacing: -1.4px;
+    }
+
+    .vtb-sec-hero p {
+        font-size: 12px;
+    }
+
+    .vtb-sec-hero-mark {
+        font-size: 170px;
+        right: 0;
+        bottom: -35px;
+    }
+
+    .vtb-sec-overview {
+        gap: 10px;
+    }
+
+    .vtb-sec-overview-card {
+        padding: 17px 13px;
+    }
+
+    .vtb-sec-overview-card h3 {
+        font-size: 22px;
+    }
+
+    .vtb-sec-small-label {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .vtb-sec-overview-card p {
+        font-size: 11px;
+    }
+
+    .vtb-sec-panel {
+        padding: 22px 17px;
+    }
+
+    .vtb-sec-setting {
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 10px 12px;
+        padding: 20px 0;
+    }
+
+    .vtb-sec-setting > :nth-child(3) {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .vtb-sec-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    .vtb-sec-device {
+        padding: 15px 12px;
+        gap: 11px;
+        flex-wrap: wrap;
+    }
+
+    .vtb-sec-device form {
+        width: 100%;
+        padding-left: 53px;
+    }
+
+    .vtb-sec-device form button {
+        width: 100%;
+    }
+
+    .vtb-sec-revoke-all {
+        gap: 15px;
+    }
+
+    .vtb-sec-revoke-all button {
+        width: 100%;
+    }
+
+    .vtb-sec-event {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .vtb-sec-event-time {
+        width: 100%;
+        text-align: left;
+        padding-left: 48px;
+    }
+
+    .vtb-sec-dialog {
+        inset: auto 0 0;
+        width: 100%;
+        max-width: 100%;
+        max-height: 92dvh;
+        margin: 0;
+        border-radius: 18px 18px 0 0;
+    }
+
+    .vtb-sec-dialog-inner {
+        padding: 30px 22px;
+        padding-bottom: max(25px, env(safe-area-inset-bottom));
+    }
+
+    .vtb-sec-dialog h3 {
+        font-size: 30px;
+    }
+
+    .vtb-sec-dialog-actions {
+        gap: 8px;
+    }
+
+    .vtb-sec-create-panel {
+        padding: 24px 18px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .vtb-sec-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .vtb-sec-dialog-actions {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vtb-security *,
+    .vtb-security *::before,
+    .vtb-security *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
