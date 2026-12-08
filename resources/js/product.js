@@ -320,19 +320,43 @@ function isVariantPurchasable(variant) {
     /* ==========================================
        COLOUR-SPECIFIC IMAGE GALLERY
     ========================================== */
+function getColorImages(color) {
 
-    function getColorImages(color) {
+    const normalizedColor = normalizeColor(color);
 
-        if (!color) return [...allImages];
+    // No colour selected: display all photographs.
 
-        return allImages.filter(image =>
-
-            normalizeColor(image.color) ===
-            normalizeColor(color)
-
-        );
-
+    if (!normalizedColor) {
+        return [...allImages];
     }
+
+    // Retrieve photographs assigned to the selected colour.
+
+    const colorImages = allImages.filter(image => {
+
+        const imageColor = normalizeColor(image.color);
+
+        return imageColor !== '' &&
+            imageColor === normalizedColor;
+
+    });
+
+    // Retrieve general product photographs.
+
+    const generalImages = allImages.filter(image => {
+
+        return normalizeColor(image.color) === '';
+
+    });
+
+    // Prioritize colour-specific photographs.
+    // Fall back to general product photographs.
+
+    return colorImages.length > 0
+        ? colorImages
+        : generalImages;
+
+}
 
 
     /* ==========================================

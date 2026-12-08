@@ -269,41 +269,42 @@
                 </div>
 
                 <button type="button"
-                        id="vtb-cart-checkout"
-                        class="vtb-cart-checkout"
-                        disabled>
+        id="vtb-cart-checkout"
+        class="vtb-cart-checkout"
+        data-checkout-url="{{ route('checkout.index') }}"
+        disabled>
 
-                    <svg width="18"
-                         height="18"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.5">
+    <svg width="18"
+         height="18"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.5">
 
-                        <rect x="5"
-                              y="10"
-                              width="14"
-                              height="11"
-                              rx="2"/>
+        <rect x="5"
+              y="10"
+              width="14"
+              height="11"
+              rx="2"/>
 
-                        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
 
-                    </svg>
+    </svg>
 
-                    Proceed to checkout
+    Proceed to checkout
 
-                    <svg width="18"
-                         height="18"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.5">
+    <svg width="18"
+         height="18"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.5">
 
-                        <path d="M5 12h14M12 5l7 7-7 7"/>
+        <path d="M5 12h14M12 5l7 7-7 7"/>
 
-                    </svg>
+    </svg>
 
-                </button>
+</button>
 
                 <p id="vtb-cart-checkout-note"
                    class="vtb-cart-checkout-note">

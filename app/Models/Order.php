@@ -13,71 +13,62 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-
 class Order extends Model
 {
     use HasFactory;
 
-    /*
-    |--------------------------------------------------------------------------
-    | Protect financial records from mass assignment
-    |--------------------------------------------------------------------------
-    */
-
     protected $guarded = ['*'];
 
-   protected $hidden = [
-    'checkout_token',
-    'checkout_fingerprint',
-];
+    protected $hidden = [
+
+        'checkout_token',
+        'checkout_fingerprint',
+        'cart_snapshot',
+        'cart_cleaned_at',
+        'confirmation_email_claimed_at',
+        'confirmation_email_next_attempt_at',
+        'confirmation_email_attempts',
+        'confirmation_email_error',
+
+    ];
 
     protected function casts(): array
     {
         return [
 
             'status' => OrderStatus::class,
-
             'payment_status' => PaymentStatus::class,
-
             'fulfillment_status' => FulfillmentStatus::class,
-
             'shipping_mode' => ShippingMode::class,
 
             'subtotal_minor' => 'integer',
-
             'discount_minor' => 'integer',
-
             'shipping_fee_minor' => 'integer',
-
             'tax_minor' => 'integer',
-
             'total_minor' => 'integer',
-
             'paid_minor' => 'integer',
-
             'refunded_minor' => 'integer',
 
             'item_count' => 'integer',
-
             'delivery_days_min' => 'integer',
-
             'delivery_days_max' => 'integer',
 
             'expires_at' => 'datetime',
-
             'paid_at' => 'datetime',
-
             'confirmed_at' => 'datetime',
-
             'processing_at' => 'datetime',
-
             'packed_at' => 'datetime',
-
             'shipped_at' => 'datetime',
-
             'delivered_at' => 'datetime',
-
             'cancelled_at' => 'datetime',
+
+            'cart_snapshot' => 'array',
+            'cart_cleaned_at' => 'datetime',
+
+            'confirmation_email_sent_at' => 'datetime',
+            'confirmation_email_claimed_at' => 'datetime',
+            'confirmation_email_next_attempt_at' => 'datetime',
+            'confirmation_email_attempts' => 'integer',
 
         ];
     }
@@ -138,9 +129,50 @@ class Order extends Model
             ->where('is_customer_visible', true);
     }
 
+    public function inventoryReservations(): HasMany
+    {
+        return $this->hasMany(
+            InventoryReservation::class
+        );
+    }
+
+    public function inventoryMovements(): HasMany
+    {
+        return $this->hasMany(
+            InventoryMovement::class
+        );
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class)
+            ->orderByDesc('attempt_number');
+    }
+
+    public function refunds(): HasMany
+    {
+        return $this->hasMany(Refund::class)
+            ->orderByDesc('created_at')
+            ->orderByDesc('id');
+    }
+
+    public function latestPayment(): HasOne
+    {
+        return $this->hasOne(Payment::class)
+            ->ofMany('attempt_number', 'max');
+    }
+
+    public function appliedPayments(): HasMany
+    {
+        return $this->hasMany(Payment::class)
+            ->whereNotNull('applied_at')
+            ->orderBy('applied_at')
+            ->orderBy('id');
+    }
+
     /*
     |--------------------------------------------------------------------------
-    | Route binding
+    | Route Binding
     |--------------------------------------------------------------------------
     */
 
@@ -151,7 +183,7 @@ class Order extends Model
 
     /*
     |--------------------------------------------------------------------------
-    | Query scopes
+    | Query Scopes
     |--------------------------------------------------------------------------
     */
 
@@ -161,7 +193,6 @@ class Order extends Model
     ): Builder {
 
         return $query->where('user_id', $userId);
-
     }
 
     public function scopePaid(
@@ -172,7 +203,6 @@ class Order extends Model
             'payment_status',
             PaymentStatus::Paid->value
         );
-
     }
 
     public function scopeAwaitingPayment(
@@ -183,12 +213,11 @@ class Order extends Model
             'status',
             OrderStatus::AwaitingPayment->value
         );
-
     }
 
     /*
     |--------------------------------------------------------------------------
-    | Financial helpers
+    | Financial Helpers
     |--------------------------------------------------------------------------
     */
 
@@ -232,7 +261,6 @@ class Order extends Model
         if ($this->shipping_mode === ShippingMode::Manual) {
 
             return 'Arranged separately';
-
         }
 
         return $this->formatMoney(
@@ -279,7 +307,7 @@ class Order extends Model
 
     /*
     |--------------------------------------------------------------------------
-    | Order state helpers
+    | Order State Helpers
     |--------------------------------------------------------------------------
     */
 
@@ -301,7 +329,7 @@ class Order extends Model
 
                 && $this->expires_at !== null
 
-                && $this->expires_at->isPast()
+                && $this->expires_at->lte(now())
             );
     }
 
@@ -343,46 +371,28 @@ class Order extends Model
             && !$this->isExpired();
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | Post-Payment Helpers
+    |--------------------------------------------------------------------------
+    */
 
-    public function inventoryReservations(): \Illuminate\Database\Eloquent\Relations\HasMany
-{
-    return $this->hasMany(
-        \App\Models\InventoryReservation::class
-    );
-}
+    public function hasCartSnapshot(): bool
+    {
+        return is_array($this->cart_snapshot)
 
-public function inventoryMovements(): \Illuminate\Database\Eloquent\Relations\HasMany
-{
-    return $this->hasMany(
-        \App\Models\InventoryMovement::class
-    );
-}
+            && !empty($this->cart_snapshot['cart_id'])
 
+            && !empty($this->cart_snapshot['items']);
+    }
 
-public function payments(): HasMany
-{
-    return $this->hasMany(Payment::class)
-        ->orderByDesc('attempt_number');
-}
+    public function isCartCleaned(): bool
+    {
+        return $this->cart_cleaned_at !== null;
+    }
 
-public function refunds(): HasMany
-{
-    return $this->hasMany(Refund::class)
-        ->orderByDesc('created_at')
-        ->orderByDesc('id');
-}
-
-public function latestPayment(): HasOne
-{
-    return $this->hasOne(Payment::class)
-        ->ofMany('attempt_number', 'max');
-}
-
-public function appliedPayments(): HasMany
-{
-    return $this->hasMany(Payment::class)
-        ->whereNotNull('applied_at')
-        ->orderBy('applied_at')
-        ->orderBy('id');
-}
+    public function hasConfirmationEmailBeenSent(): bool
+    {
+        return $this->confirmation_email_sent_at !== null;
+    }
 }

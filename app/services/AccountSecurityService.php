@@ -19,11 +19,12 @@ class AccountSecurityService
     /**
      * Change an existing account password.
      */
-    public function changePassword(
-        Request $request,
-        string $currentPassword,
-        string $newPassword
-    ): void {
+  public function changePassword(
+    Request $request,
+    string $currentPassword,
+    string $newPassword,
+    bool $administrator = false
+): void {
 
         $userId = $request->user()->getAuthIdentifier();
 
@@ -34,14 +35,15 @@ class AccountSecurityService
 
         $user = DB::transaction(function () use (
 
-            $request,
-            $userId,
-            $expectedVersion,
-            $sessionId,
-            $currentPassword,
-            $newPassword
+    $request,
+    $userId,
+    $expectedVersion,
+    $sessionId,
+    $currentPassword,
+    $newPassword,
+    $administrator
 
-        ) {
+) {
 
             $user = User::query()
                 ->whereKey($userId)
@@ -52,7 +54,11 @@ class AccountSecurityService
 
                 $user->isActive()
 
-                && $user->isCustomer()
+               && (
+    $administrator
+        ? $user->isAdmin()
+        : $user->isCustomer()
+)
 
                 && $user->hasVerifiedEmail()
 

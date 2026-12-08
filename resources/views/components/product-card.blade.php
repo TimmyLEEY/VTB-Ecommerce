@@ -58,13 +58,31 @@
     // COLOUR INVENTORY AND PRICING
     // =========================================
 
-    $colorData = $productColors->map(function ($variants, $color) use ($product) {
-        // Retrieve photographs for this colour.
+  $colorData = $productColors->map(function ($variants, $color) use ($product) {
 
-        $images = $product->images
-            ->filter(fn($image) => strcasecmp($image->color ?? '', $color) === 0)
-            ->sortBy('sort_order')
-            ->values();
+    // Retrieve colour-specific product photographs.
+
+    $colorImages = $product->images
+        ->filter(function ($image) use ($color) {
+            return filled($image->color)
+                && strcasecmp(trim($image->color), trim($color)) === 0;
+        })
+        ->sortBy('sort_order')
+        ->values();
+
+    // Retrieve general product photographs.
+
+    $generalImages = $product->images
+        ->filter(fn($image) => blank($image->color))
+        ->sortBy('sort_order')
+        ->values();
+
+    // Prioritize colour-specific images.
+    // Use general images when no matching images exist.
+
+    $images = $colorImages->isNotEmpty()
+        ? $colorImages
+        : $generalImages;
 
         // Only include purchasable variants
         // when calculating available prices.

@@ -6,7 +6,6 @@ use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Enums\FulfillmentStatus;
 use App\Enums\ShippingMode;
-
 use App\Models\Address;
 use App\Models\Cart;
 use App\Models\CartItem;
@@ -17,10 +16,11 @@ use App\Models\OrderAddress;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\User;
-
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use LogicException;
 
 class OrderService
 {
@@ -28,13 +28,62 @@ class OrderService
         private readonly CheckoutCalculationService $calculationService,
         private readonly OrderNumberService $numberService,
         private readonly InventoryService $inventoryService,
-        private readonly OrderStatusService $statusService
-    ) {
+        private readonly OrderStatusService $statusService,
+        private readonly OrderExpiryService $expiryService
+    ) {}
+
+    /*
+    |--------------------------------------------------------------------------
+    | Resolve Expired Customer Orders
+    |--------------------------------------------------------------------------
+    */
+
+    public function resolveExpiredOrders(User $user): int
+    {
+        if (
+            !$user->isActive()
+            || !$user->isCustomer()
+            || !$user->hasVerifiedEmail()
+        ) {
+            $this->fail(
+                'customer',
+                'Your account is not eligible for checkout.'
+            );
+        }
+
+        return $this->expiryService
+            ->expireCustomerOrders($user->id);
     }
 
     /*
     |--------------------------------------------------------------------------
-    | Generate checkout preview
+    | Find Outstanding Customer Order
+    |--------------------------------------------------------------------------
+    */
+
+  public function getOutstandingOrder(
+    User $user
+): ?Order {
+
+    $this->resolveExpiredOrders($user);
+
+    return Order::query()
+        ->where('user_id', $user->id)
+        ->where(
+            'status',
+            OrderStatus::AwaitingPayment->value
+        )
+        ->where(function ($query) {
+            $query->whereNull('expires_at')
+                ->orWhere('expires_at', '>', now());
+        })
+        ->latest('id')
+        ->first();
+}
+
+    /*
+    |--------------------------------------------------------------------------
+    | Generate Checkout Preview
     |--------------------------------------------------------------------------
     */
 
@@ -45,35 +94,58 @@ class OrderService
         ?string $customerNote = null
     ): array {
 
-        $customerNote = $this->normalizeNote(
-            $customerNote
-        );
+        $outstandingOrder =
+            $this->getOutstandingOrder($user);
 
-        $calculation = $this->calculationService->calculate(
-            $user,
-            $addressId,
-            $shippingRateId
-        );
+        if ($outstandingOrder) {
+
+            $this->fail(
+                'checkout',
+
+                $outstandingOrder->isExpired()
+
+                    ? 'Your previous payment requires reconciliation before starting another checkout.'
+
+                    : 'You already have an active checkout. Please complete or review your existing order.'
+            );
+        }
+
+
+        app(CheckoutCartGuardService::class)
+    ->ensureReady($user);
+
+        $customerNote =
+            $this->normalizeNote($customerNote);
+
+        $calculation =
+            $this->calculationService->calculate(
+                $user,
+                $addressId,
+                $shippingRateId
+            );
 
         return [
+
             ...$calculation,
 
             'customer_note' => $customerNote,
 
             'checkout_token' =>
-                $this->numberService->generateCheckoutToken(),
+                $this->numberService
+                    ->generateCheckoutToken(),
 
             'checkout_fingerprint' =>
                 $this->generateFingerprint(
                     $calculation,
                     $customerNote
                 ),
+
         ];
     }
 
     /*
     |--------------------------------------------------------------------------
-    | Secure order creation
+    | Secure Order Creation
     |--------------------------------------------------------------------------
     */
 
@@ -102,10 +174,12 @@ class OrderService
             );
         }
 
-        if (!preg_match(
-            '/^[a-f0-9]{64}$/D',
-            $checkoutFingerprint
-        )) {
+        if (
+            !preg_match(
+                '/\A[a-f0-9]{64}\z/',
+                $checkoutFingerprint
+            )
+        ) {
 
             $this->fail(
                 'checkout',
@@ -113,9 +187,16 @@ class OrderService
             );
         }
 
-        $customerNote = $this->normalizeNote(
-            $customerNote
-        );
+        $customerNote =
+            $this->normalizeNote($customerNote);
+
+        /*
+         * Expiry is completed outside the new order
+         * transaction so a failed checkout cannot
+         * undo a safely released reservation.
+         */
+
+        $this->resolveExpiredOrders($user);
 
         return DB::transaction(function () use (
             $user,
@@ -128,7 +209,7 @@ class OrderService
 
             /*
             |--------------------------------------------------------------------------
-            | Lock and validate customer
+            | Lock Customer
             |--------------------------------------------------------------------------
             */
 
@@ -136,20 +217,23 @@ class OrderService
 
             /*
             |--------------------------------------------------------------------------
-            | Prevent duplicate order creation
+            | Prevent Duplicate Orders
             |--------------------------------------------------------------------------
             */
 
             $existingOrder = Order::query()
-                ->where('checkout_token', $checkoutToken)
+                ->where(
+                    'checkout_token',
+                    $checkoutToken
+                )
                 ->lockForUpdate()
                 ->first();
 
             if ($existingOrder) {
 
                 if (
-                    (int) $existingOrder->user_id !==
-                    (int) $customer->id
+                    (int) $existingOrder->user_id
+                    !== (int) $customer->id
                 ) {
 
                     $this->fail(
@@ -159,8 +243,9 @@ class OrderService
                 }
 
                 if (
-                    !$existingOrder->checkout_fingerprint ||
-                    !hash_equals(
+                    !$existingOrder->checkout_fingerprint
+
+                    || !hash_equals(
                         $existingOrder->checkout_fingerprint,
                         $checkoutFingerprint
                     )
@@ -172,42 +257,69 @@ class OrderService
                     );
                 }
 
+                if (
+                    in_array(
+                        $existingOrder->status,
+                        [
+                            OrderStatus::Expired,
+                            OrderStatus::Cancelled,
+                        ],
+                        true
+                    )
+                ) {
+
+                    $this->fail(
+                        'checkout',
+                        'This checkout session has ended. Please refresh checkout to start a new order.'
+                    );
+                }
+
                 return $existingOrder->load([
+
                     'items',
                     'addresses',
                     'inventoryReservations',
                     'statusHistories',
+
                 ]);
             }
 
             /*
             |--------------------------------------------------------------------------
-            | Prevent multiple outstanding checkout orders
+            | Prevent Multiple Outstanding Orders
             |--------------------------------------------------------------------------
             */
 
-            $pendingOrder = Order::query()
-                ->where('user_id', $customer->id)
-                ->where(
-                    'status',
-                    OrderStatus::AwaitingPayment->value
-                )
-                ->lockForUpdate()
-                ->first();
+          $pendingOrder = Order::query()
+    ->where('user_id', $customer->id)
+    ->where(
+        'status',
+        OrderStatus::AwaitingPayment->value
+    )
+    ->where(function ($query) {
+        $query->whereNull('expires_at')
+            ->orWhere('expires_at', '>', now());
+    })
+    ->orderBy('id')
+    ->lockForUpdate()
+    ->first();
 
-            if ($pendingOrder) {
+if ($pendingOrder) {
 
-                $this->fail(
-                    'checkout',
-                    'You already have an order awaiting payment. Please review that order before creating another.'
-                );
-            }
+    $this->fail(
+        'checkout',
+        'You already have an active order awaiting payment. Please complete or review that order first.'
+    );
+}
 
             /*
             |--------------------------------------------------------------------------
-            | Lock delivery address
+            | Lock Delivery Address
             |--------------------------------------------------------------------------
             */
+
+            app(CheckoutCartGuardService::class)
+    ->ensureReady($customer);
 
             $address = Address::query()
                 ->where('user_id', $customer->id)
@@ -225,7 +337,7 @@ class OrderService
 
             /*
             |--------------------------------------------------------------------------
-            | Lock customer shopping bag
+            | Lock Shopping Bag
             |--------------------------------------------------------------------------
             */
 
@@ -244,7 +356,7 @@ class OrderService
 
             /*
             |--------------------------------------------------------------------------
-            | Lock shopping bag items
+            | Lock Shopping Bag Items
             |--------------------------------------------------------------------------
             */
 
@@ -264,7 +376,7 @@ class OrderService
 
             /*
             |--------------------------------------------------------------------------
-            | Validate shopping bag limits
+            | Validate Shopping Bag Limits
             |--------------------------------------------------------------------------
             */
 
@@ -279,17 +391,19 @@ class OrderService
             );
 
             if (
-                $maximumDistinctItems < 1 ||
-                $maximumItems < 1
+                $maximumDistinctItems < 1
+                || $maximumItems < 1
             ) {
-                throw new \LogicException(
+
+                throw new LogicException(
                     'Invalid checkout quantity configuration.'
                 );
             }
 
             if (
-                $cartItems->count() > $maximumDistinctItems ||
-                $cartItems->sum('quantity') > $maximumItems
+                $cartItems->count() > $maximumDistinctItems
+
+                || $cartItems->sum('quantity') > $maximumItems
             ) {
 
                 $this->fail(
@@ -300,7 +414,7 @@ class OrderService
 
             /*
             |--------------------------------------------------------------------------
-            | Lock product variants in ascending ID order
+            | Lock Product Variants
             |--------------------------------------------------------------------------
             */
 
@@ -320,7 +434,10 @@ class OrderService
                     ->lockForUpdate()
                     ->first();
 
-                if (!$variant || !$variant->is_active) {
+                if (
+                    !$variant
+                    || !$variant->is_active
+                ) {
 
                     $this->fail(
                         'cart',
@@ -332,8 +449,8 @@ class OrderService
             }
 
             if (
-                $variants->count() !==
-                $variantIds->count()
+                $variants->count()
+                !== $variantIds->count()
             ) {
 
                 $this->fail(
@@ -344,7 +461,7 @@ class OrderService
 
             /*
             |--------------------------------------------------------------------------
-            | Lock product prices and availability
+            | Lock Products
             |--------------------------------------------------------------------------
             */
 
@@ -364,7 +481,10 @@ class OrderService
                     ->lockForUpdate()
                     ->first();
 
-                if (!$product || !$product->is_active) {
+                if (
+                    !$product
+                    || !$product->is_active
+                ) {
 
                     $this->fail(
                         'cart',
@@ -376,8 +496,8 @@ class OrderService
             }
 
             if (
-                $products->count() !==
-                $productIds->count()
+                $products->count()
+                !== $productIds->count()
             ) {
 
                 $this->fail(
@@ -388,7 +508,7 @@ class OrderService
 
             /*
             |--------------------------------------------------------------------------
-            | Lock product categories
+            | Lock Product Categories
             |--------------------------------------------------------------------------
             */
 
@@ -408,7 +528,10 @@ class OrderService
                     ->lockForUpdate()
                     ->first();
 
-                if (!$category || !$category->is_active) {
+                if (
+                    !$category
+                    || !$category->is_active
+                ) {
 
                     $this->fail(
                         'cart',
@@ -420,8 +543,8 @@ class OrderService
             }
 
             if (
-                $categories->count() !==
-                $categoryIds->count()
+                $categories->count()
+                !== $categoryIds->count()
             ) {
 
                 $this->fail(
@@ -432,7 +555,7 @@ class OrderService
 
             /*
             |--------------------------------------------------------------------------
-            | Validate current locked inventory
+            | Validate Inventory
             |--------------------------------------------------------------------------
             */
 
@@ -445,10 +568,12 @@ class OrderService
 
             if ($maximumVariantQuantity < 1) {
 
-                throw new \LogicException(
+                throw new LogicException(
                     'Invalid maximum variant quantity.'
                 );
             }
+
+            $quantitiesByVariant = [];
 
             foreach ($cartItems as $cartItem) {
 
@@ -467,8 +592,8 @@ class OrderService
                 $quantity = (int) $cartItem->quantity;
 
                 if (
-                    $quantity < 1 ||
-                    $quantity > $maximumVariantQuantity
+                    $quantity < 1
+                    || $quantity > $maximumVariantQuantity
                 ) {
 
                     $this->fail(
@@ -478,59 +603,68 @@ class OrderService
                 }
 
                 if (
-                    $variant->stock < 0 ||
-                    $variant->reserved_stock < 0 ||
-                    $variant->reserved_stock > $variant->stock
+                    $variant->stock < 0
+
+                    || $variant->reserved_stock < 0
+
+                    || $variant->reserved_stock > $variant->stock
                 ) {
 
-                    throw new \LogicException(
+                    throw new LogicException(
                         "Invalid inventory balance for variant {$variant->id}."
                     );
                 }
 
-                if ($quantity > $variant->available_stock) {
+                $variantId = (int) $variant->id;
+
+                $quantitiesByVariant[$variantId] =
+                    ($quantitiesByVariant[$variantId] ?? 0)
+                    + $quantity;
+
+                if (
+                    $quantitiesByVariant[$variantId]
+                    > $maximumVariantQuantity
+                ) {
 
                     $this->fail(
                         'cart',
-                        "Insufficient stock for product {$variant->sku}."
+                        'The maximum quantity for a product has been exceeded.'
+                    );
+                }
+
+                if (
+                    $quantitiesByVariant[$variantId]
+                    > $variant->available_stock
+                ) {
+
+                    $this->fail(
+                        'cart',
+                        "Insufficient stock for product {$variant->sku}. Please review your shopping bag."
                     );
                 }
             }
 
             /*
             |--------------------------------------------------------------------------
-            | Recalculate checkout inside transaction
+            | Recalculate Checkout
             |--------------------------------------------------------------------------
-            |
-            | The CheckoutCalculationService will subsequently be updated
-            | to calculate directly from the locked records.
-            |
             */
 
-          $calculation = $this->calculationService
-    ->calculateFromLockedRecords(
-
-        $customer,
-
-        $address,
-
-        $cart,
-
-        $cartItems,
-
-        $variants,
-
-        $products,
-
-        $categories,
-
-        $shippingRateId
-
-    );
+            $calculation = $this->calculationService
+                ->calculateFromLockedRecords(
+                    $customer,
+                    $address,
+                    $cart,
+                    $cartItems,
+                    $variants,
+                    $products,
+                    $categories,
+                    $shippingRateId
+                );
 
             if (
-                (int) $calculation['cart_id'] !==
-                (int) $cart->id
+                (int) $calculation['cart_id']
+                !== (int) $cart->id
             ) {
 
                 $this->fail(
@@ -541,19 +675,22 @@ class OrderService
 
             /*
             |--------------------------------------------------------------------------
-            | Verify customer-approved checkout
+            | Verify Checkout Fingerprint
             |--------------------------------------------------------------------------
             */
 
-            $currentFingerprint = $this->generateFingerprint(
-                $calculation,
-                $customerNote
-            );
+            $currentFingerprint =
+                $this->generateFingerprint(
+                    $calculation,
+                    $customerNote
+                );
 
-            if (!hash_equals(
-                $currentFingerprint,
-                $checkoutFingerprint
-            )) {
+            if (
+                !hash_equals(
+                    $currentFingerprint,
+                    $checkoutFingerprint
+                )
+            ) {
 
                 $this->fail(
                     'checkout',
@@ -563,7 +700,37 @@ class OrderService
 
             /*
             |--------------------------------------------------------------------------
-            | Reservation expiration
+            | Validate Order Total
+            |--------------------------------------------------------------------------
+            */
+
+            if (
+                !is_int($calculation['total_minor'])
+
+                || $calculation['total_minor'] <= 0
+            ) {
+
+                $this->fail(
+                    'checkout',
+                    'The order total is invalid.'
+                );
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | Create Original Cart Snapshot
+            |--------------------------------------------------------------------------
+            */
+
+            $cartSnapshot = $this->buildCartSnapshot(
+                $cart,
+                $cartItems,
+                $calculation['items']
+            );
+
+            /*
+            |--------------------------------------------------------------------------
+            | Server-Controlled Reservation Deadline
             |--------------------------------------------------------------------------
             */
 
@@ -573,11 +740,11 @@ class OrderService
             );
 
             if (
-                $reservationMinutes < 1 ||
-                $reservationMinutes > 1440
+                $reservationMinutes < 1
+                || $reservationMinutes > 1440
             ) {
 
-                throw new \LogicException(
+                throw new LogicException(
                     'Invalid inventory reservation duration.'
                 );
             }
@@ -588,7 +755,7 @@ class OrderService
 
             /*
             |--------------------------------------------------------------------------
-            | Create order record
+            | Create Order
             |--------------------------------------------------------------------------
             */
 
@@ -598,12 +765,13 @@ class OrderService
                 $checkoutToken,
                 $checkoutFingerprint,
                 $customerNote,
-                $expiresAt
+                $expiresAt,
+                $cartSnapshot
             );
 
             /*
             |--------------------------------------------------------------------------
-            | Save order item snapshots
+            | Save Historical Order Items
             |--------------------------------------------------------------------------
             */
 
@@ -614,7 +782,7 @@ class OrderService
 
             /*
             |--------------------------------------------------------------------------
-            | Save delivery address snapshot
+            | Save Delivery Address
             |--------------------------------------------------------------------------
             */
 
@@ -625,35 +793,29 @@ class OrderService
 
             /*
             |--------------------------------------------------------------------------
-            | Reserve inventory
+            | Reserve Inventory
             |--------------------------------------------------------------------------
             */
 
-            $this->inventoryService->reserveOrder(
-                $order
-            );
+            $this->inventoryService
+                ->reserveOrder($order);
 
             /*
             |--------------------------------------------------------------------------
-            | Record order creation history
+            | Record Order History
             |--------------------------------------------------------------------------
             */
 
-            $this->statusService->recordOrderCreated(
-                $order
-            );
-
-            /*
-            |--------------------------------------------------------------------------
-            | Return completed order record
-            |--------------------------------------------------------------------------
-            */
+            $this->statusService
+                ->recordOrderCreated($order);
 
             return $order->refresh()->load([
+
                 'items',
                 'addresses',
                 'inventoryReservations',
                 'statusHistories',
+
             ]);
 
         }, 3);
@@ -661,7 +823,144 @@ class OrderService
 
     /*
     |--------------------------------------------------------------------------
-    | Validate and lock customer account
+    | Build Cart Snapshot
+    |--------------------------------------------------------------------------
+    */
+
+   private function buildCartSnapshot(
+    Cart $cart,
+    Collection $cartItems,
+    array $orderItems
+): array {
+
+    if (DB::transactionLevel() < 1) {
+
+        throw new LogicException(
+            'Cart snapshots require an active transaction.'
+        );
+    }
+
+    $snapshotItems = [];
+
+    $cartQuantities = [];
+
+    $orderQuantities = [];
+
+    $seenItemIds = [];
+
+    foreach ($cartItems as $cartItem) {
+
+        $itemId = (int) $cartItem->id;
+
+        $variantId = (int)
+            $cartItem->product_variant_id;
+
+        $quantity = (int)
+            $cartItem->quantity;
+
+        $removedQuantityTotal = filter_var(
+            $cartItem->removed_quantity_total,
+            FILTER_VALIDATE_INT,
+            [
+                'options' => [
+                    'min_range' => 0,
+                ],
+            ]
+        );
+
+        if (
+            $itemId < 1
+
+            || $variantId < 1
+
+            || $quantity < 1
+
+            || $removedQuantityTotal === false
+
+            || (int) $cartItem->cart_id
+                !== (int) $cart->id
+
+            || isset($seenItemIds[$itemId])
+        ) {
+
+            throw new LogicException(
+                'Invalid shopping bag snapshot.'
+            );
+        }
+
+        $seenItemIds[$itemId] = true;
+
+        $snapshotItems[] = [
+
+            'cart_item_id' => $itemId,
+
+            'product_variant_id' => $variantId,
+
+            'quantity' => $quantity,
+
+            'removed_quantity_total' =>
+                $removedQuantityTotal,
+
+        ];
+
+        $cartQuantities[$variantId] =
+            ($cartQuantities[$variantId] ?? 0)
+            + $quantity;
+    }
+
+    foreach ($orderItems as $orderItem) {
+
+        $variantId = (int)
+            $orderItem['product_variant_id'];
+
+        $quantity = (int)
+            $orderItem['quantity'];
+
+        if (
+            $variantId < 1
+            || $quantity < 1
+        ) {
+
+            throw new LogicException(
+                'Invalid order item snapshot.'
+            );
+        }
+
+        $orderQuantities[$variantId] =
+            ($orderQuantities[$variantId] ?? 0)
+            + $quantity;
+    }
+
+    ksort($cartQuantities);
+
+    ksort($orderQuantities);
+
+    if (
+        empty($snapshotItems)
+
+        || $cartQuantities !== $orderQuantities
+    ) {
+
+        throw new LogicException(
+            'Shopping bag snapshot does not match order items.'
+        );
+    }
+
+    return [
+
+        'version' => 2,
+
+        'cart_id' => (int) $cart->id,
+
+        'captured_at' => now()->toIso8601String(),
+
+        'items' => $snapshotItems,
+
+    ];
+}
+    /*
+    |--------------------------------------------------------------------------
+    | Lock Customer Account
     |--------------------------------------------------------------------------
     */
 
@@ -675,10 +974,13 @@ class OrderService
             ->first();
 
         if (
-            !$customer ||
-            !$customer->is_active ||
-            !$customer->isCustomer() ||
-            !$customer->hasVerifiedEmail()
+            !$customer
+
+            || !$customer->is_active
+
+            || !$customer->isCustomer()
+
+            || !$customer->hasVerifiedEmail()
         ) {
 
             $this->fail(
@@ -688,8 +990,8 @@ class OrderService
         }
 
         if (
-            (int) $customer->security_version !==
-            (int) $user->security_version
+            (int) $customer->security_version
+            !== (int) $user->security_version
         ) {
 
             $this->fail(
@@ -703,7 +1005,7 @@ class OrderService
 
     /*
     |--------------------------------------------------------------------------
-    | Store main order record
+    | Store Main Order Record
     |--------------------------------------------------------------------------
     */
 
@@ -713,7 +1015,8 @@ class OrderService
         string $checkoutToken,
         string $checkoutFingerprint,
         ?string $customerNote,
-        \DateTimeInterface $expiresAt
+        \DateTimeInterface $expiresAt,
+        array $cartSnapshot
     ): Order {
 
         $shipping = $calculation['shipping'];
@@ -728,14 +1031,11 @@ class OrderService
             'public_id' =>
                 $this->numberService->generatePublicId(),
 
-            'checkout_token' =>
-                $checkoutToken,
+            'checkout_token' => $checkoutToken,
 
-            'checkout_fingerprint' =>
-                $checkoutFingerprint,
+            'checkout_fingerprint' => $checkoutFingerprint,
 
-            'user_id' =>
-                $customer->id,
+            'user_id' => $customer->id,
 
             'customer_name' =>
                 $calculation['customer']['name'],
@@ -772,9 +1072,7 @@ class OrderService
                 $calculation['item_count'],
 
             'shipping_mode' =>
-                ShippingMode::from(
-                    $shipping['mode']
-                ),
+                ShippingMode::from($shipping['mode']),
 
             'shipping_zone_id' =>
                 $shipping['shipping_zone_id'],
@@ -806,11 +1104,27 @@ class OrderService
             'fulfillment_status' =>
                 FulfillmentStatus::Unfulfilled,
 
-            'customer_note' =>
-                $customerNote,
+            'customer_note' => $customerNote,
 
-            'expires_at' =>
-                $expiresAt,
+            'expires_at' => $expiresAt,
+
+            /*
+             * Internal post-payment tracking.
+             */
+
+            'cart_snapshot' => $cartSnapshot,
+
+            'cart_cleaned_at' => null,
+
+            'confirmation_email_sent_at' => null,
+
+            'confirmation_email_claimed_at' => null,
+
+            'confirmation_email_next_attempt_at' => null,
+
+            'confirmation_email_attempts' => 0,
+
+            'confirmation_email_error' => null,
 
         ]);
 
@@ -821,7 +1135,7 @@ class OrderService
 
     /*
     |--------------------------------------------------------------------------
-    | Store historical order items
+    | Store Historical Order Items
     |--------------------------------------------------------------------------
     */
 
@@ -836,8 +1150,7 @@ class OrderService
 
             $orderItem->forceFill([
 
-                'order_id' =>
-                    $order->id,
+                'order_id' => $order->id,
 
                 'product_id' =>
                     $item['product_id'],
@@ -905,7 +1218,7 @@ class OrderService
 
     /*
     |--------------------------------------------------------------------------
-    | Store historical delivery address
+    | Store Historical Delivery Address
     |--------------------------------------------------------------------------
     */
 
@@ -918,8 +1231,7 @@ class OrderService
 
         $orderAddress->forceFill([
 
-            'order_id' =>
-                $order->id,
+            'order_id' => $order->id,
 
             'type' => 'shipping',
 
@@ -962,7 +1274,7 @@ class OrderService
 
     /*
     |--------------------------------------------------------------------------
-    | Generate checkout fingerprint
+    | Generate Checkout Fingerprint
     |--------------------------------------------------------------------------
     */
 
@@ -972,7 +1284,9 @@ class OrderService
     ): string {
 
         $items = collect($calculation['items'])
+
             ->sortBy('product_variant_id')
+
             ->map(fn ($item) => [
 
                 'product_id' =>
@@ -1009,7 +1323,9 @@ class OrderService
                     (int) $item['total_minor'],
 
             ])
+
             ->values()
+
             ->all();
 
         $address = $calculation['address'];
@@ -1077,8 +1393,8 @@ class OrderService
                 'method' =>
                     $shipping['shipping_method'],
 
-                'fee_minor' =>
-                    (int) $shipping['shipping_fee_minor'],
+               'fee_minor' =>
+    (int) $calculation['shipping_fee_minor'],
 
                 'delivery_days_min' =>
                     $shipping['delivery_days_min'],
@@ -1106,25 +1422,27 @@ class OrderService
             'total_minor' =>
                 (int) $calculation['total_minor'],
 
-            'customer_note' =>
-                $customerNote,
+            'customer_note' => $customerNote,
 
         ];
 
         return hash(
+
             'sha256',
+
             json_encode(
                 $payload,
-                JSON_UNESCAPED_UNICODE |
-                JSON_UNESCAPED_SLASHES |
-                JSON_THROW_ON_ERROR
+
+                JSON_UNESCAPED_UNICODE
+                | JSON_UNESCAPED_SLASHES
+                | JSON_THROW_ON_ERROR
             )
         );
     }
 
     /*
     |--------------------------------------------------------------------------
-    | Normalize customer order note
+    | Normalize Customer Note
     |--------------------------------------------------------------------------
     */
 
@@ -1160,7 +1478,7 @@ class OrderService
 
     /*
     |--------------------------------------------------------------------------
-    | Country name snapshot
+    | Country Name Snapshot
     |--------------------------------------------------------------------------
     */
 
@@ -1171,25 +1489,15 @@ class OrderService
         $countries = [
 
             'NG' => 'Nigeria',
-
             'GH' => 'Ghana',
-
             'GB' => 'United Kingdom',
-
             'US' => 'United States',
-
             'CA' => 'Canada',
-
             'ZA' => 'South Africa',
-
             'KE' => 'Kenya',
-
             'DE' => 'Germany',
-
             'FR' => 'France',
-
             'AE' => 'United Arab Emirates',
-
             'AU' => 'Australia',
 
         ];
@@ -1204,7 +1512,7 @@ class OrderService
 
     /*
     |--------------------------------------------------------------------------
-    | Order validation failure
+    | Validation Failure
     |--------------------------------------------------------------------------
     */
 
@@ -1214,7 +1522,9 @@ class OrderService
     ): never {
 
         throw ValidationException::withMessages([
+
             $field => $message,
+
         ]);
     }
 }

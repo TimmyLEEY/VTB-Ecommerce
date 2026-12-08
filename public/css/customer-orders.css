@@ -1,0 +1,1088 @@
+/* ==========================================
+   VTB — CUSTOMER ORDER EXPERIENCE
+   Shared VTB brand system
+========================================== */
+
+.vo-page {
+    --vo-black: var(--vtb-black, #101010);
+    --vo-paper: var(--vtb-ivory, #f6f5f2);
+    --vo-border: var(--vtb-border, #deddd9);
+    --vo-muted: #747474;
+
+    width: 100%;
+    min-width: 0;
+    color: var(--vo-black);
+    font-family: var(--font-body);
+}
+
+.vo-page *,
+.vo-page *::before,
+.vo-page *::after {
+    box-sizing: border-box;
+}
+
+.vo-page a {
+    text-decoration: none;
+}
+
+.vo-page button,
+.vo-page input {
+    font-family: inherit;
+}
+
+/* ==========================================
+   TYPOGRAPHY
+========================================== */
+
+.vo-eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.4px;
+    color: var(--vo-muted);
+}
+
+.vo-heading {
+    margin-bottom: 35px;
+}
+
+.vo-heading h2,
+.vo-hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(38px, 4vw, 54px);
+    font-weight: 400;
+    letter-spacing: -1.8px;
+    line-height: 1.15;
+    margin: 12px 0;
+}
+
+.vo-heading p,
+.vo-hero p {
+    font-size: 13px;
+    color: var(--vo-muted);
+    line-height: 1.8;
+}
+
+.vo-label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    font-weight: 600;
+    color: var(--vo-muted);
+    margin-bottom: 8px;
+}
+
+.vo-muted {
+    color: var(--vo-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.vo-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    min-height: 45px;
+    padding: 13px 21px;
+    background: var(--vo-black);
+    color: #fff;
+    border: 1px solid var(--vo-black);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    cursor: pointer;
+    transition: background .25s, color .25s;
+}
+
+.vo-button:hover {
+    background: #333;
+    color: #fff;
+}
+
+.vo-outline {
+    background: transparent;
+    color: var(--vo-black);
+    border-color: var(--vo-border);
+}
+
+.vo-outline:hover {
+    background: var(--vo-black);
+    color: #fff;
+    border-color: var(--vo-black);
+}
+
+.vo-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.vo-page a:focus-visible,
+.vo-page button:focus-visible {
+    outline: 2px solid #555;
+    outline-offset: 4px;
+}
+
+/* ==========================================
+   ORDER NAVIGATION
+========================================== */
+
+.vo-tabs {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    border-bottom: 1px solid var(--vo-border);
+    overflow-x: auto;
+    scrollbar-width: thin;
+    margin-bottom: 24px;
+}
+
+.vo-tabs a {
+    position: relative;
+    flex-shrink: 0;
+    padding: 0 0 17px;
+    color: var(--vo-muted);
+    font-size: 12px;
+    white-space: nowrap;
+    transition: color .2s;
+}
+
+.vo-tabs a:hover,
+.vo-tabs a.is-active {
+    color: var(--vo-black);
+}
+
+.vo-tabs a.is-active {
+    font-weight: 700;
+}
+
+.vo-tabs a.is-active::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    background: var(--vo-black);
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+/* ==========================================
+   SEARCH
+========================================== */
+
+.vo-search-form {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    margin-bottom: 25px;
+}
+
+.vo-search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 12px;
+    min-width: 0;
+    min-height: 47px;
+    padding: 0 16px;
+    border: 1px solid var(--vo-border);
+    background: #fff;
+}
+
+.vo-search svg {
+    flex-shrink: 0;
+    color: var(--vo-muted);
+}
+
+.vo-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    outline: none;
+    color: var(--vo-black);
+    font-size: 12px;
+}
+
+.vo-search:focus-within {
+    border-color: var(--vo-black);
+}
+
+.vo-result-count {
+    font-size: 12px;
+    color: var(--vo-muted);
+    margin-bottom: 15px;
+}
+
+/* ==========================================
+   ORDER HISTORY
+========================================== */
+
+.vo-orders {
+    display: grid;
+    gap: 24px;
+}
+
+.vo-order {
+    background: #fff;
+    border: 1px solid var(--vo-border);
+}
+
+.vo-order-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 28px;
+    background: var(--vo-paper);
+    border-bottom: 1px solid var(--vo-border);
+}
+
+.vo-order-header > div {
+    min-width: 0;
+}
+
+.vo-reference {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.vo-order-date {
+    color: var(--vo-muted);
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.vo-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.vo-status > span {
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   PRODUCT PRESENTATION
+========================================== */
+
+.vo-product-list {
+    display: grid;
+    gap: 24px;
+    padding: 28px;
+}
+
+.vo-product {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    min-width: 0;
+}
+
+.vo-product-image {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 125px;
+    aspect-ratio: 3 / 4;
+    background: var(--vo-paper);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.vo-product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.vo-product-image:hover img {
+    transform: scale(1.035);
+}
+
+.vo-product-image > span {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: var(--vtb-silver);
+}
+
+.vo-product-info {
+    min-width: 0;
+}
+
+.vo-product-info h3 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.vo-product-info p,
+.vo-product-info small {
+    display: block;
+    color: var(--vo-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.vo-product-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.vo-text-link {
+    display: inline-block;
+    width: fit-content;
+    color: var(--vo-black);
+    font-size: 11px;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 3px;
+    margin-top: 10px;
+}
+
+/* ==========================================
+   ORDER ACTIONS
+========================================== */
+
+.vo-order-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-top: 1px solid var(--vo-border);
+    padding: 22px 28px;
+}
+
+.vo-order-total {
+    display: grid;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.vo-order-total > span {
+    font-size: 11px;
+    color: var(--vo-muted);
+}
+
+.vo-order-total > strong {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.vo-order-total > small {
+    font-size: 10px;
+    color: var(--vo-muted);
+}
+
+.vo-order-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.vo-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 65px 25px;
+    background: var(--vo-paper);
+    border: 1px solid var(--vo-border);
+}
+
+.vo-empty svg {
+    margin-bottom: 22px;
+}
+
+.vo-empty h2 {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.vo-empty p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--vo-muted);
+    margin-bottom: 25px;
+}
+
+.vo-pagination {
+    margin-top: 28px;
+}
+
+/* ==========================================
+   ORDER DETAILS
+========================================== */
+
+.vo-back {
+    display: inline-flex;
+    font-size: 12px;
+    color: var(--vo-muted);
+    margin-bottom: 24px;
+}
+
+.vo-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.vo-hero p {
+    overflow-wrap: anywhere;
+}
+
+.vo-detail-banner {
+    padding: 28px;
+    background: var(--vo-paper);
+    border: 1px solid var(--vo-border);
+    margin-bottom: 24px;
+}
+
+.vo-detail-banner h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.vo-detail-banner p {
+    font-size: 12px;
+    color: var(--vo-muted);
+    line-height: 1.8;
+}
+
+.vo-banner-mark {
+    display: none;
+}
+
+.vo-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.vo-detail-main,
+.vo-detail-sidebar {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+.vo-panel {
+    background: #fff;
+    border: 1px solid var(--vo-border);
+    padding: 25px;
+    min-width: 0;
+}
+
+.vo-panel-heading {
+    margin-bottom: 25px;
+}
+
+.vo-panel-heading h2 {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 10px 0;
+}
+
+.vo-panel-heading p {
+    font-size: 12px;
+    color: var(--vo-muted);
+    line-height: 1.8;
+}
+
+.vo-detail-product {
+    padding: 20px 0;
+    border-top: 1px solid var(--vo-border);
+    gap: 16px;
+}
+
+.vo-detail-product .vo-product-image {
+    width: 90px;
+}
+
+.vo-detail-product h3 {
+    font-size: 20px;
+}
+
+/* ==========================================
+   DELIVERY TRACKING
+========================================== */
+
+.vo-timeline {
+    padding: 5px 0;
+}
+
+.vo-timeline-item {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 14px;
+    position: relative;
+    align-items: start;
+    padding-bottom: 30px;
+}
+
+.vo-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.vo-timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    width: 1px;
+    background: var(--vo-border);
+    left: 13px;
+    top: 28px;
+    bottom: 0;
+}
+
+.vo-timeline-item.vo-complete::before {
+    background: var(--vo-black);
+}
+
+.vo-timeline-dot {
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--vo-border);
+    border-radius: 50%;
+    background: #fff;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+}
+
+.vo-complete .vo-timeline-dot {
+    background: var(--vo-black);
+    border-color: var(--vo-black);
+}
+
+.vo-current .vo-timeline-dot {
+    border: 2px solid var(--vo-black);
+}
+
+.vo-current .vo-timeline-dot::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--vo-black);
+    border-radius: 50%;
+}
+
+.vo-timeline-content h3 {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 4px 0 7px;
+}
+
+.vo-timeline-content p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--vo-muted);
+}
+
+.vo-timeline-content time {
+    display: block;
+    margin-top: 8px;
+    color: var(--vo-muted);
+    font-size: 10px;
+}
+
+.vo-current-label {
+    background: var(--vo-paper);
+    padding: 6px 9px;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   PAYMENT SUMMARY
+========================================== */
+
+.vo-badge {
+    display: inline-flex;
+    padding: 7px 12px;
+    background: var(--vo-paper);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.vo-summary {
+    margin-top: 18px;
+}
+
+.vo-summary > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    font-size: 12px;
+}
+
+.vo-summary > div > span {
+    color: var(--vo-muted);
+}
+
+.vo-summary strong {
+    text-align: right;
+    font-weight: 600;
+}
+
+.vo-summary-total {
+    border-top: 1px solid var(--vo-border);
+    margin-top: 8px;
+    padding-top: 18px !important;
+}
+
+.vo-summary-total strong {
+    font-size: 18px;
+}
+
+.vo-address {
+    font-size: 12px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.vo-address strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.vo-address p {
+    color: var(--vo-muted);
+}
+
+.vo-notice {
+    background: var(--vo-paper);
+    border-left: 2px solid var(--vo-black);
+    padding: 15px;
+    margin-top: 18px;
+    color: var(--vo-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.vo-activity {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 17px 0;
+    border-top: 1px solid var(--vo-border);
+}
+
+.vo-activity strong {
+    font-size: 12px;
+}
+
+.vo-activity p,
+.vo-activity time {
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--vo-muted);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .vo-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .vo-order-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vo-order-actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .vo-heading {
+        margin-bottom: 25px;
+    }
+
+    .vo-heading h2,
+    .vo-hero h1 {
+        font-size: 38px;
+    }
+
+    .vo-tabs {
+        gap: 22px;
+    }
+
+    .vo-search-form {
+        flex-wrap: wrap;
+    }
+
+    .vo-search {
+        flex-basis: 100%;
+    }
+
+    .vo-order-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .vo-product-list {
+        padding: 20px;
+    }
+
+    .vo-product {
+        gap: 18px;
+    }
+
+    .vo-product-image {
+        width: 95px;
+    }
+
+    .vo-product-info h3 {
+        font-size: 21px;
+        margin-bottom: 8px;
+    }
+
+    .vo-product-info p,
+    .vo-product-info small {
+        font-size: 11px;
+    }
+
+    .vo-order-bottom {
+        padding: 20px;
+    }
+
+    .vo-order-actions {
+        display: grid;
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .vo-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .vo-panel {
+        padding: 20px;
+    }
+
+    .vo-detail-banner {
+        padding: 22px;
+    }
+
+    .vo-activity {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .vo-product-image {
+        width: 75px;
+    }
+
+    .vo-product {
+        gap: 12px;
+    }
+
+    .vo-product-info h3 {
+        font-size: 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vo-page *,
+    .vo-page *::before,
+    .vo-page *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+#delivery-tracker {
+    scroll-margin-top: 120px;
+}
+
+.vo-detail-sidebar > .vo-button {
+    margin-top: 0;
+}
+
+.vo-detail-product .vo-product-image img {
+    object-fit: contain;
+}
+
+.vo-detail-banner {
+    border-left: 3px solid var(--vtb-black);
+}
+
+.vo-detail-main,
+.vo-detail-sidebar {
+    overflow-wrap: anywhere;
+}
+
+
+/* Fix order button text visibility */
+
+.vo-page a.vo-button,
+.vo-page a.vo-button:visited,
+.vo-page button.vo-button {
+    background-color: #101010;
+    color: #ffffff;
+    border-color: #101010;
+}
+
+.vo-page a.vo-button:hover,
+.vo-page button.vo-button:hover {
+    background-color: #333333;
+    color: #ffffff;
+}
+
+/* Preserve outlined buttons */
+
+.vo-page a.vo-button.vo-outline,
+.vo-page a.vo-button.vo-outline:visited {
+    background-color: transparent;
+    color: #101010;
+    border-color: #deddd9;
+}
+
+.vo-page a.vo-button.vo-outline:hover {
+    background-color: #101010;
+    color: #ffffff;
+    border-color: #101010;
+}
+
+
+/* =====================================================
+   CUSTOMER SHIPMENT TRACKING
+===================================================== */
+
+.vo-shipment-panel {
+    min-width: 0;
+}
+
+.vo-shipment-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    margin-bottom: 26px;
+    background: #f7f7f7;
+    border: 1px solid #e9e9e9;
+    border-radius: 6px;
+}
+
+.vo-shipment-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 50%;
+    color: #181818;
+}
+
+.vo-shipment-status > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.vo-shipment-status span {
+    color: #777;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+}
+
+.vo-shipment-status strong {
+    color: #181818;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.vo-shipment-information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+    margin-bottom: 26px;
+}
+
+.vo-shipment-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #ececec;
+}
+
+.vo-shipment-field > span {
+    color: #777;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.vo-shipment-field > strong {
+    color: #181818;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.vo-tracking-number {
+    user-select: all;
+    letter-spacing: 0.4px;
+}
+
+.vo-shipment-message {
+    padding: 18px;
+    margin-bottom: 20px;
+    border: 1px solid #e5e5e5;
+    border-left: 3px solid #999;
+    background: #fafafa;
+    border-radius: 3px;
+}
+
+.vo-shipment-message strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vo-shipment-message p {
+    margin: 0;
+    color: #666;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.vo-shipment-success {
+    border-color: #d5e5d9;
+    border-left-color: #32834c;
+    background: #f5faf6;
+}
+
+.vo-shipment-success strong {
+    color: #25663b;
+}
+
+.vo-shipment-warning {
+    border-color: #eedcc7;
+    border-left-color: #b77931;
+    background: #fffbf5;
+}
+
+.vo-shipment-warning strong {
+    color: #925d20;
+}
+
+.vo-track-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.vo-tracking-disclaimer {
+    margin: 12px 0 0;
+    text-align: center;
+    color: #888;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.vo-refresh-tracking {
+    display: inline-flex;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+
+    .vo-shipment-status {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .vo-shipment-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .vo-shipment-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .vo-shipment-status strong {
+        font-size: 14px;
+    }
+
+    .vo-shipment-information {
+        gap: 18px 14px;
+    }
+
+    .vo-shipment-field > strong {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .vo-shipment-information {
+        grid-template-columns: 1fr;
+    }
+
+}

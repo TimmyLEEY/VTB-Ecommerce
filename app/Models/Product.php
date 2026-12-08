@@ -12,6 +12,7 @@ class Product extends Model
 
     protected $fillable = [
         'category_id',
+        'collection_id',
         'name',
         'slug',
         'sku',
@@ -38,33 +39,37 @@ class Product extends Model
         'is_active' => 'boolean',
     ];
 
-    // Product category
     public function category()
     {
         return $this->belongsTo(Category::class);
     }
 
-    // Available sizes and colours
+    public function collectionRecord()
+    {
+        return $this->belongsTo(
+            Collection::class,
+            'collection_id'
+        );
+    }
+
     public function variants()
     {
         return $this->hasMany(ProductVariant::class);
     }
 
-    // All product images
     public function images()
     {
         return $this->hasMany(ProductImage::class)
-            ->orderBy('sort_order');
+            ->orderBy('sort_order')
+            ->orderBy('id');
     }
 
-    // Main product image
     public function primaryImage()
     {
         return $this->hasOne(ProductImage::class)
             ->where('is_primary', true);
     }
 
-    // Current selling price
     public function getCurrentPriceAttribute()
     {
         return $this->is_on_sale
@@ -72,7 +77,6 @@ class Product extends Model
             : $this->price;
     }
 
-    // Check whether product is discounted
     public function getIsOnSaleAttribute()
     {
         return $this->sale_price !== null
@@ -80,7 +84,6 @@ class Product extends Model
             && $this->sale_price < $this->price;
     }
 
-    // Calculate discount percentage
     public function getDiscountPercentageAttribute()
     {
         if (!$this->is_on_sale || $this->price <= 0) {
@@ -93,73 +96,72 @@ class Product extends Model
         );
     }
 
-    // Total available stock
- public function getTotalStockAttribute(): int
-{
-    return (int) $this->variants()
-        ->where('is_active', true)
-        ->sum('stock');
-}
+    public function getTotalStockAttribute(): int
+    {
+        return (int) $this->variants()
+            ->where('is_active', true)
+            ->sum('stock');
+    }
 
-public function getTotalAvailableStockAttribute(): int
-{
-    return (int) $this->variants()
-        ->where('is_active', true)
-        ->selectRaw(
-            'COALESCE(SUM(GREATEST(stock - reserved_stock, 0)), 0) as available'
-        )
-        ->first()
-        ->available;
-}
+    public function getTotalAvailableStockAttribute(): int
+    {
+        return (int) $this->variants()
+            ->where('is_active', true)
+            ->selectRaw(
+                'COALESCE(SUM(
+                    CASE
+                        WHEN stock > reserved_stock
+                        THEN stock - reserved_stock
+                        ELSE 0
+                    END
+                ), 0) as available'
+            )
+            ->first()
+            ->available;
+    }
 
-public function getTotalReservedStockAttribute(): int
-{
-    return (int) $this->variants()
-        ->where('is_active', true)
-        ->sum('reserved_stock');
-}
+    public function getTotalReservedStockAttribute(): int
+    {
+        return (int) $this->variants()
+            ->where('is_active', true)
+            ->sum('reserved_stock');
+    }
 
-    // Check product availability
- public function getInStockAttribute(): bool
-{
-    return $this->is_active
-        && $this->total_available_stock > 0;
-}
+    public function getInStockAttribute(): bool
+    {
+        return $this->is_active
+            && $this->total_available_stock > 0;
+    }
 
-    // Active products
     public function scopeActive($query)
     {
         return $query->where('is_active', true);
     }
 
-    // Featured products
     public function scopeFeatured($query)
     {
         return $query->where('is_featured', true);
     }
 
-    // New arrivals
     public function scopeNewArrivals($query)
     {
         return $query->where('is_new_arrival', true);
     }
 
-    // SEO-friendly route URLs
     public function getRouteKeyName()
     {
         return 'slug';
     }
 
     public function wishlists():
-    \Illuminate\Database\Eloquent\Relations\HasMany
-{
-    return $this->hasMany(Wishlist::class);
-}
+        \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Wishlist::class);
+    }
 
-public function orderItems(): \Illuminate\Database\Eloquent\Relations\HasMany
-{
-    return $this->hasMany(
-        \App\Models\OrderItem::class
-    );
-}
+    public function orderItems():
+        \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(OrderItem::class);
+    }
 }

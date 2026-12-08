@@ -618,24 +618,54 @@ class ShopController extends Controller
         // SELECTED COLOUR PHOTOGRAPHS
         // =====================================
 
-        $selectedImages = $product->images
+       // =========================================
+// SELECTED COLOUR PHOTOGRAPHS
+// =========================================
 
-            ->filter(function ($image) use (
-                $selectedColor
-            ) {
+$allImages = $product->images
+    ->sortBy('sort_order')
+    ->values();
 
-                return !$selectedColor ||
+// General photographs without an assigned colour.
 
-                    strcasecmp(
-                        $image->color ?? '',
-                        $selectedColor
-                    ) === 0;
+$generalImages = $allImages
+    ->filter(function ($image) {
 
-            })
+        return blank($image->color);
 
-            ->sortBy('sort_order')
+    })
+    ->values();
 
-            ->values();
+// Retrieve photographs for the selected colour.
+
+if (filled($selectedColor)) {
+
+    $colorImages = $allImages
+        ->filter(function ($image) use ($selectedColor) {
+
+            return filled($image->color) &&
+                strcasecmp(
+                    trim($image->color),
+                    trim($selectedColor)
+                ) === 0;
+
+        })
+        ->values();
+
+    // Prioritize colour-specific photographs.
+    // Fall back to general product photographs.
+
+    $selectedImages = $colorImages->isNotEmpty()
+        ? $colorImages
+        : $generalImages;
+
+} else {
+
+    // No colour selected.
+
+    $selectedImages = $allImages;
+
+}
 
 
         // =====================================

@@ -19,6 +19,8 @@ use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\Account\CustomerOrderController;
 
 
 /*
@@ -41,7 +43,6 @@ Route::middleware('account.active')->group(function () {
         ShopController::class,
         'show'
     ])->name('shop.show');
-
 });
 
 
@@ -109,7 +110,6 @@ Route::prefix('cart')
             ->name('clear')
             ->middleware('throttle:10,1')
             ->block(10, 10);
-
     });
 
 
@@ -143,29 +143,28 @@ Route::middleware('guest')->group(function () {
 
 
 
-        /*
+    /*
 |--------------------------------------------------------------------------
 | Public Wishlist
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('wishlist')
-    ->name('wishlist.')
-    ->group(function () {
+    Route::prefix('wishlist')
+        ->name('wishlist.')
+        ->group(function () {
 
-        Route::get(
-            '/',
-            [GuestWishlistController::class, 'index']
-        )->name('index');
+            Route::get(
+                '/',
+                [GuestWishlistController::class, 'index']
+            )->name('index');
 
-        Route::post(
-            '/products',
-            [GuestWishlistController::class, 'products']
-        )
-            ->middleware('throttle:30,1,vtb-guest-wishlist')
-            ->name('products');
-
-    });
+            Route::post(
+                '/products',
+                [GuestWishlistController::class, 'products']
+            )
+                ->middleware('throttle:30,1,vtb-guest-wishlist')
+                ->name('products');
+        });
 
 
     /*
@@ -251,7 +250,6 @@ Route::prefix('wishlist')
     ])
         ->name('password.update')
         ->middleware('throttle:5,1');
-
 });
 
 
@@ -307,7 +305,6 @@ Route::middleware([
     ])
         ->middleware('throttle:6,1')
         ->name('verification.send');
-
 });
 
 
@@ -338,6 +335,34 @@ Route::prefix('account')
             AccountController::class,
             'index'
         ])->name('index');
+
+
+        /*
+|--------------------------------------------------------------------------
+| Customer Orders & Tracking
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/orders', [
+    CustomerOrderController::class,
+    'index'
+])->name('orders');
+
+
+Route::get('/orders/{order}', [
+    CustomerOrderController::class,
+    'show'
+])
+    ->whereUuid('order')
+    ->name('orders.show');
+
+
+Route::get('/orders/{order}/receipt', [
+    CustomerOrderController::class,
+    'receipt'
+])
+    ->whereUuid('order')
+    ->name('orders.receipt');
 
 
         /*
@@ -410,7 +435,6 @@ Route::prefix('account')
                 ->whereNumber('address')
                 ->name('addresses.destroy')
                 ->block(15, 15);
-
         });
 
 
@@ -617,7 +641,216 @@ Route::prefix('account')
                         'throttle:5,1,vtb-wishlist-merge'
                     )
                     ->block(15, 15);
-
             });
-
     });
+
+
+    
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Secure Customer Checkout
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware([
+
+    'auth',
+    'account.active',
+    'verified'
+
+])->group(function () {
+
+    Route::prefix('checkout')
+        ->name('checkout.')
+        ->group(function () {
+
+            /*
+            |--------------------------------------------------------------------------
+            | Checkout Page
+            |--------------------------------------------------------------------------
+            */
+
+            Route::get('/', [
+                CheckoutController::class,
+                'index'
+            ])->name('index');
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | Recalculate Checkout
+            |--------------------------------------------------------------------------
+            */
+
+            Route::post('/preview', [
+                CheckoutController::class,
+                'preview'
+            ])
+                ->name('preview')
+                ->middleware('throttle:30,1')
+                ->block(15, 15);
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | Create Order
+            |--------------------------------------------------------------------------
+            */
+
+            Route::post('/orders', [
+                CheckoutController::class,
+                'store'
+            ])
+                ->name('store')
+                ->middleware('throttle:10,1')
+                ->block(30, 30);
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | Payment Page
+            |--------------------------------------------------------------------------
+            */
+
+            Route::get('/orders/{order}/payment', [
+                CheckoutController::class,
+                'payment'
+            ])
+                ->whereUuid('order')
+                ->name('payment');
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | Initialize Payment
+            |--------------------------------------------------------------------------
+            */
+
+            Route::post('/orders/{order}/payment', [
+                CheckoutController::class,
+                'initialize'
+            ])
+                ->whereUuid('order')
+                ->name('payment.initialize')
+                ->middleware('throttle:5,1')
+                ->block(60, 60);
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | Verify Payment
+            |--------------------------------------------------------------------------
+            */
+
+            Route::post('/orders/{order}/verify', [
+                CheckoutController::class,
+                'verify'
+            ])
+                ->whereUuid('order')
+                ->name('payment.verify')
+                ->middleware('throttle:10,1')
+                ->block(60, 60);
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | Payment Status
+            |--------------------------------------------------------------------------
+            */
+
+            Route::get('/orders/{order}/status', [
+                CheckoutController::class,
+                'status'
+            ])
+                ->whereUuid('order')
+                ->name('payment.status')
+                ->middleware('throttle:60,1');
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | Order Confirmation
+            |--------------------------------------------------------------------------
+            */
+
+            Route::get('/orders/{order}/confirmation', [
+                CheckoutController::class,
+                'confirmation'
+            ])
+                ->whereUuid('order')
+                ->name('confirmation');
+        });
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Paystack Browser Callback
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get(
+    '/payment/callback',
+    \App\Http\Controllers\PaymentCallbackController::class
+)
+    ->name('payment.callback')
+    ->middleware([
+        'auth',
+        'account.active',
+        'verified',
+        'throttle:20,1',
+    ]);
+});
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Payment Processing
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware([
+    'auth',
+    'account.active',
+    'verified',
+])->group(function () {
+
+    Route::get(
+        '/checkout/orders/{order}/processing',
+        [
+            \App\Http\Controllers\PaymentProcessingController::class,
+            'show'
+        ]
+    )
+        ->whereUuid('order')
+        ->name('checkout.processing')
+        ->middleware('throttle:60,1');
+});
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Paystack Webhook
+|--------------------------------------------------------------------------
+*/
+
+Route::post(
+    '/webhooks/paystack',
+    \App\Http\Controllers\PaystackWebhookController::class
+)
+    ->withoutMiddleware([
+        \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+        \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class,
+    ])
+    ->name('webhooks.paystack');
+
+
+
+
+
+
+    require __DIR__.'/admin.php';

@@ -1,6 +1,9 @@
 import { createStore } from './store';
 import './wishlist';
 import './wishlist-page';
+import '../css/checkout.css';
+import './checkout';
+import './payment-processing';
 
 let destroyStore = null;
 let showroomObserver = null;

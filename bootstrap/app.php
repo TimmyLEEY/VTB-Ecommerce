@@ -16,44 +16,38 @@ return Application::configure(
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware): void {
 
-        /*
-        |--------------------------------------------------------------------------
-        | Custom Middleware
-        |--------------------------------------------------------------------------
-        */
+    ->withMiddleware(function (Middleware $middleware): void {
 
         $middleware->alias([
             'account.active' => EnsureAccountIsActive::class,
             'admin' => EnsureUserIsAdmin::class,
         ]);
 
-        /*
-        |--------------------------------------------------------------------------
-        | Global Web Session Security
-        |--------------------------------------------------------------------------
-        */
-
         $middleware->web(append: [
             EnsureSessionIsValid::class,
         ]);
 
-        /*
-        |--------------------------------------------------------------------------
-        | Authentication Redirects
-        |--------------------------------------------------------------------------
-        */
+        $middleware->validateCsrfTokens(except: [
+            'webhooks/paystack',
+        ]);
 
         $middleware->redirectGuestsTo(
-            fn (Request $request) => route('login')
+            fn (Request $request) =>
+                $request->is('admin', 'admin/*')
+                    ? route('admin.login')
+                    : route('login')
         );
 
         $middleware->redirectUsersTo(
-            fn (Request $request) => route('account.index')
+            fn (Request $request) =>
+                $request->user()?->isAdmin()
+                    ? route('admin.dashboard')
+                    : route('account.index')
         );
 
     })
+
     ->withExceptions(function (Exceptions $exceptions): void {
 
         $exceptions->shouldRenderJsonWhen(
@@ -63,11 +57,12 @@ return Application::configure(
         );
 
         $exceptions->dontFlash([
-    'current_password',
-    'password',
-    'password_confirmation',
-    'token',
-]);
+            'current_password',
+            'password',
+            'password_confirmation',
+            'token',
+        ]);
 
     })
+
     ->create();

@@ -15,11 +15,6 @@ class EnsureSessionIsValid
         Closure $next
     ): Response {
 
-        /*
-         * Check revocation before resolving the authenticated
-         * user, including remember-me authentication.
-         */
-
         $sessionHash = hash(
             'sha256',
             $request->session()->getId()
@@ -69,10 +64,19 @@ class EnsureSessionIsValid
         return $next($request);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | Terminate Invalid Session
+    |--------------------------------------------------------------------------
+    */
 
     private function terminateSession(
         Request $request
     ): Response {
+
+        $loginRoute = $request->is('admin', 'admin/*')
+            ? 'admin.login'
+            : 'login';
 
         Auth::guard('web')->logoutCurrentDevice();
 
@@ -98,7 +102,7 @@ class EnsureSessionIsValid
 
         return redirect()
 
-            ->route('login')
+            ->route($loginRoute)
 
             ->with(
 

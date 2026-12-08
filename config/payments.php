@@ -48,25 +48,29 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'verification' => [
+  'verification' => [
 
-        'require_exact_amount' => true,
+    'require_exact_amount' => true,
 
-        'require_exact_currency' => true,
+    'require_exact_currency' => true,
 
-        'require_matching_reference' => true,
+    'require_matching_reference' => true,
 
-        'require_matching_environment' => true,
+    'require_matching_environment' => true,
 
-        'require_matching_merchant' => true,
+    'require_matching_merchant' => true,
 
-        'require_unique_provider_transaction' => true,
+    'require_unique_provider_transaction' => true,
 
-        'verify_webhook_transactions' => true,
+    'verify_webhook_transactions' => true,
 
-        'verify_callback_transactions' => true,
+    'verify_callback_transactions' => true,
 
-    ],
+    'future_clock_skew_seconds' => 120,
+
+    'initialization_clock_skew_seconds' => 60,
+
+],
 
     /*
     |--------------------------------------------------------------------------
@@ -223,5 +227,7 @@ return [
         'admin_review_required' => true,
 
     ],
+
+    
 
 ];

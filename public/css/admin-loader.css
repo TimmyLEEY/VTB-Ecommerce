@@ -1,0 +1,193 @@
+/* ==========================================
+   VTB GLOBAL BRANDED LOADER
+========================================== */
+
+.va-global-loader {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 24px;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    overflow: hidden;
+    z-index: 99999;
+}
+
+.va-global-loader:not([open]) {
+    display: none;
+}
+
+.va-global-loader[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.va-global-loader::backdrop {
+    background: rgba(12, 12, 12, 0.82);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+body.va-loading {
+    overflow: hidden;
+}
+
+.va-loader-content {
+    width: min(320px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: va-loader-enter 0.25s ease both;
+}
+
+.va-loader-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 85px;
+}
+
+.va-loader-logo {
+    width: 125px;
+    max-height: 110px;
+    object-fit: contain;
+    animation: va-loader-breathe 2s ease-in-out infinite;
+}
+
+.va-loader-logo[hidden],
+.va-loader-fallback[hidden] {
+    display: none;
+}
+
+.va-loader-fallback {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 64px;
+    font-weight: 600;
+    letter-spacing: -4px;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.va-loader-fallback span {
+    color: #a5a5a5;
+}
+
+.va-loader-brand-caption {
+    margin-top: 18px;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: #c1c1c1;
+}
+
+.va-loader-track {
+    position: relative;
+    width: 120px;
+    height: 2px;
+    margin-top: 35px;
+    background: rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.va-loader-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff,
+        transparent
+    );
+    animation: va-loader-slide 1.3s ease-in-out infinite;
+}
+
+#va-loader-message {
+    margin: 20px 0 0;
+    color: #eeeeee;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.va-loader-caption {
+    margin-top: 35px;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #a5a5a5;
+}
+
+@keyframes va-loader-slide {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(240%);
+    }
+}
+
+@keyframes va-loader-breathe {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.65;
+    }
+}
+
+@keyframes va-loader-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .va-loader-logo {
+        width: 100px;
+    }
+
+    .va-loader-fallback {
+        font-size: 52px;
+    }
+
+    .va-loader-brand-caption {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .va-loader-track {
+        width: 100px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .va-loader-content,
+    .va-loader-logo,
+    .va-loader-progress {
+        animation: none;
+    }
+
+    .va-loader-progress {
+        width: 100%;
+        opacity: 0.7;
+    }
+}

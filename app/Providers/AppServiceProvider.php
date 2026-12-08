@@ -19,6 +19,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        \App\Models\CartItem::observe(
+    \App\Observers\CartItemObserver::class
+);
     }
 }

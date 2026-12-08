@@ -28,6 +28,12 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public const ROLE_ADMIN = 'admin';
 
+    public const ADMIN_OWNER = 'owner';
+
+public const ADMIN_MANAGER = 'admin';
+
+public const ADMIN_STAFF = 'staff';
+
     /*
     |--------------------------------------------------------------------------
     | Mass Assignable Attributes
@@ -59,18 +65,26 @@ class User extends Authenticatable implements MustVerifyEmail
     |--------------------------------------------------------------------------
     */
 
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-            'is_active' => 'boolean',
-            'last_login_at' => 'datetime',
-            'security_version' => 'integer',
+   protected function casts(): array
+{
+    return [
 
-            'password_changed_at' => 'datetime',
-        ];
-    }
+        'email_verified_at' => 'datetime',
+
+        'password' => 'hashed',
+
+        'is_active' => 'boolean',
+
+        'last_login_at' => 'datetime',
+
+        'security_version' => 'integer',
+
+        'password_changed_at' => 'datetime',
+
+        'admin_permissions' => 'array',
+
+    ];
+}
 
     /*
     |--------------------------------------------------------------------------
@@ -223,6 +237,59 @@ public function rejectedRefunds(): HasMany
     return $this->hasMany(
         Refund::class,
         'rejected_by'
+    );
+}
+
+public function isOwner(): bool
+{
+    return $this->isAdmin()
+        && $this->admin_role === self::ADMIN_OWNER;
+}
+
+public function isManager(): bool
+{
+    return $this->isAdmin()
+        && $this->admin_role === self::ADMIN_MANAGER;
+}
+
+public function isStaff(): bool
+{
+    return $this->isAdmin()
+        && $this->admin_role === self::ADMIN_STAFF;
+}
+
+
+public function hasAdminPermission(
+    string $permission
+): bool {
+
+    if (
+        !$this->isAdmin()
+        || !$this->isActive()
+        || !$this->hasVerifiedEmail()
+    ) {
+        return false;
+    }
+
+    if (!array_key_exists(
+        $permission,
+        config('admin.permissions', [])
+    )) {
+        return false;
+    }
+
+    if ($this->isOwner()) {
+        return true;
+    }
+
+    if (!$this->isManager() && !$this->isStaff()) {
+        return false;
+    }
+
+    return in_array(
+        $permission,
+        $this->admin_permissions ?? [],
+        true
     );
 }
 }

@@ -13,15 +13,23 @@ class ProductImage extends Model
     protected $fillable = [
         'product_id',
         'image_path',
+        'thumbnail_path',
+        'medium_path',
         'alt_text',
         'color',
         'is_primary',
         'sort_order',
+        'width',
+        'height',
+        'file_size',
     ];
 
     protected $casts = [
         'is_primary' => 'boolean',
         'sort_order' => 'integer',
+        'width' => 'integer',
+        'height' => 'integer',
+        'file_size' => 'integer',
     ];
 
     public function product()
@@ -29,11 +37,36 @@ class ProductImage extends Model
         return $this->belongsTo(Product::class);
     }
 
-    public function getUrlAttribute()
+    public function getUrlAttribute(): ?string
     {
-        $path = $this->image_path;
+        return $this->resolveUrl($this->image_path);
+    }
 
-        // External image URLs
+    public function getThumbnailUrlAttribute(): ?string
+    {
+        return $this->resolveUrl(
+            $this->thumbnail_path ?? $this->image_path
+        );
+    }
+
+    public function getMediumUrlAttribute(): ?string
+    {
+        return $this->resolveUrl(
+            $this->medium_path ?? $this->image_path
+        );
+    }
+
+    public function getLargeUrlAttribute(): ?string
+    {
+        return $this->resolveUrl($this->image_path);
+    }
+
+    private function resolveUrl(?string $path): ?string
+    {
+        if (!$path) {
+            return null;
+        }
+
         if (
             str_starts_with($path, 'https://') ||
             str_starts_with($path, 'http://')
@@ -41,12 +74,10 @@ class ProductImage extends Model
             return $path;
         }
 
-        // Images inside the public directory
         if (str_starts_with($path, 'images/')) {
             return asset($path);
         }
 
-        // Images uploaded through the admin dashboard
         return Storage::disk('public')->url($path);
     }
 }

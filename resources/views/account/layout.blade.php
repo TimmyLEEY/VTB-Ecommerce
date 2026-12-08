@@ -185,9 +185,10 @@
                                     $link['route']
                                 );
 
-                            $active = request()->routeIs(
-                                $link['route']
-                            );
+                           $active = request()->routeIs(
+    $link['route'],
+    $link['route'] . '.*'
+);
                         @endphp
 
                         @if($available)

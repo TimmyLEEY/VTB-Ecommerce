@@ -173,33 +173,60 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function setLoading(value) {
 
-        isBusy = value;
+    isBusy = value;
 
-        if (loading) {
+    if (loading) {
 
-            loading.hidden = !value;
-
-        }
-
-        if (content) {
-
-            content.inert = value;
-
-            content.setAttribute(
-                'aria-busy',
-                String(value)
-            );
-
-        }
-
-        if (clearButton) {
-
-            clearButton.disabled =
-                value || needsReview;
-
-        }
+        loading.hidden = !value;
 
     }
+
+    if (content) {
+
+        content.inert = value;
+
+        content.setAttribute(
+            'aria-busy',
+            String(value)
+        );
+
+    }
+
+    if (clearButton) {
+
+        clearButton.disabled = (
+
+            value ||
+
+            needsReview ||
+
+            !cart?.items?.length
+
+        );
+
+    }
+
+    if (checkout) {
+
+        checkout.disabled = (
+
+            value ||
+
+            needsReview ||
+
+            !cart?.items?.length ||
+
+            cart?.has_unavailable_items ||
+
+            !cart?.can_checkout ||
+
+            !safeUrl(checkout.dataset.checkoutUrl)
+
+        );
+
+    }
+
+}
 
 
     /* ==========================================
@@ -756,30 +783,53 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
 
-        // Checkout remains disabled until the
-        // secure checkout system is implemented.
+       /* ==========================================
+   CHECKOUT AVAILABILITY
+========================================== */
 
-        if (checkout) {
+if (checkout) {
 
-            checkout.disabled = true;
+    checkout.disabled = (
 
-        }
+        !hasItems ||
 
-        if (checkoutNote) {
+        isBusy ||
 
-            checkoutNote.textContent =
+        needsReview ||
 
-                needsReview
+        cart.has_unavailable_items ||
 
-                    ? 'Please refresh to confirm your shopping bag.'
+        !cart.can_checkout ||
 
-                    : cart.has_unavailable_items
+        !safeUrl(checkout.dataset.checkoutUrl)
 
-                        ? 'Resolve unavailable items before checkout.'
+    );
 
-                        : 'Checkout is currently unavailable.';
+}
 
-        }
+if (checkoutNote) {
+
+    checkoutNote.textContent =
+
+        needsReview
+
+            ? 'Please refresh to confirm your shopping bag.'
+
+            : !hasItems
+
+                ? 'Your shopping bag is empty.'
+
+                : cart.has_unavailable_items
+
+                    ? 'Resolve unavailable items before checkout.'
+
+                    : !cart.can_checkout
+
+                        ? 'Please review your shopping bag before continuing.'
+
+                        : 'Secure checkout powered by Paystack.';
+
+}
 
 
         // Notify the global navbar.
@@ -1276,6 +1326,80 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
     });
+
+    /* ==========================================
+   PROCEED TO SECURE CHECKOUT
+========================================== */
+
+checkout?.addEventListener('click', () => {
+
+    if (isBusy || needsReview) return;
+
+    if (!validCart(cart)) {
+
+        showToast(
+            'Please refresh your shopping bag.',
+            true
+        );
+
+        return;
+
+    }
+
+    if (!cart.items.length) {
+
+        showToast(
+            'Your shopping bag is empty.',
+            true
+        );
+
+        return;
+
+    }
+
+    if (
+        !cart.can_checkout ||
+        cart.has_unavailable_items
+    ) {
+
+        showToast(
+            'Please resolve unavailable items before checkout.',
+            true
+        );
+
+        return;
+
+    }
+
+    const checkoutUrl = safeUrl(
+        checkout.dataset.checkoutUrl
+    );
+
+    if (!checkoutUrl) {
+
+        showToast(
+            'Unable to open checkout. Please refresh the page.',
+            true
+        );
+
+        return;
+
+    }
+
+    setLoading(true);
+
+    checkout.disabled = true;
+
+    checkout.setAttribute(
+        'aria-busy',
+        'true'
+    );
+
+    checkout.textContent = 'Opening secure checkout...';
+
+    window.location.assign(checkoutUrl);
+
+});
 
 
     /* ==========================================

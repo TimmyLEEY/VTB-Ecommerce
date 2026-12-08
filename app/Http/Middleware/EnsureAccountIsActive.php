@@ -12,11 +12,14 @@ class EnsureAccountIsActive
     public function handle(
         Request $request,
         Closure $next
-    ): Response
-    {
+    ): Response {
+
         $user = $request->user();
 
         if ($user && !$user->isActive()) {
+
+            $administrator = $user->isAdmin()
+                || $request->is('admin', 'admin/*');
 
             Auth::guard('web')->logout();
 
@@ -25,10 +28,22 @@ class EnsureAccountIsActive
             $request->session()->regenerateToken();
 
             if ($request->expectsJson()) {
+
                 return response()->json([
                     'success' => false,
                     'message' => 'Your account is currently unavailable.',
                 ], 403);
+
+            }
+
+            if ($administrator) {
+
+                return redirect()
+                    ->route('admin.login')
+                    ->withErrors([
+                        'email' => 'Your administrator account is currently unavailable.',
+                    ]);
+
             }
 
             return redirect()

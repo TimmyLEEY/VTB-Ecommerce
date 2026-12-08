@@ -1,0 +1,1450 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --black: #141414;
+    --ivory: #f6f5f2;
+    --white: #ffffff;
+    --border: #e5e3df;
+    --muted: #777773;
+    --sidebar-width: 260px;
+    --font-body: 'DM Sans', sans-serif;
+    --font-heading: 'Bodoni Moda', Georgia, serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--black);
+    background: var(--ivory);
+    font-family: var(--font-body);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #888;
+    outline-offset: 4px;
+}
+
+svg.lucide {
+    width: 19px;
+    height: 19px;
+    stroke-width: 1.6;
+    flex-shrink: 0;
+}
+
+/* SIDEBAR */
+
+.va-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sidebar-width);
+    background: var(--black);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: transform .25s ease;
+}
+
+.va-sidebar-brand {
+    padding: 28px 24px 25px;
+    border-bottom: 1px solid #303030;
+}
+
+.va-logo {
+    display: block;
+    font-size: 39px;
+    font-weight: 700;
+    letter-spacing: -4px;
+    line-height: 1;
+}
+
+.va-logo span {
+    color: #999;
+}
+
+.va-brand-caption {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2.4px;
+    color: #a5a5a5;
+    margin-top: 12px;
+}
+
+.va-navigation {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 13px;
+    scrollbar-width: thin;
+    scrollbar-color: #444 transparent;
+}
+
+.va-nav-group {
+    margin-bottom: 25px;
+}
+
+.va-nav-label {
+    display: block;
+    padding: 12px 12px 8px;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    font-weight: 600;
+    color: #8f8f8f;
+}
+
+.va-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 12px;
+    margin: 3px 0;
+    border: 0;
+    border-radius: 5px;
+    color: #b8b8b8;
+    background: transparent;
+    text-align: left;
+    font-size: 12px;
+    transition: background .2s, color .2s;
+}
+
+.va-nav-link.active {
+    color: #fff;
+    background: #333;
+}
+
+a.va-nav-link:hover,
+button.va-nav-link:hover {
+    color: #fff;
+    background: #292929;
+}
+
+.va-nav-link svg {
+    width: 17px;
+    height: 17px;
+}
+
+.va-unavailable {
+    opacity: .5;
+    cursor: default;
+}
+
+.va-sidebar-footer {
+    padding: 12px 13px 20px;
+    border-top: 1px solid #303030;
+}
+
+.va-sidebar-footer small {
+    display: block;
+    color: #888;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* WORKSPACE */
+
+.va-workspace {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    min-width: 0;
+    transition: margin-left .25s ease;
+}
+
+.va-header {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 32px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+}
+
+.va-header-left,
+.va-header-right,
+.va-breadcrumb,
+.va-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.va-menu-button {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 5px;
+}
+
+.va-breadcrumb {
+    font-size: 12px;
+    color: var(--muted);
+    gap: 10px;
+}
+
+.va-breadcrumb strong {
+    color: var(--black);
+    font-weight: 500;
+}
+
+.va-header-date {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.va-profile {
+    border-left: 1px solid var(--border);
+    padding-left: 20px;
+    gap: 10px;
+}
+
+.va-avatar {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--black);
+    color: #fff;
+    font-weight: 600;
+}
+
+.va-profile-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.va-profile-text strong {
+    font-size: 12px;
+}
+
+.va-profile-text small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.va-main {
+    padding: 35px 32px;
+    max-width: 1700px;
+    margin: auto;
+}
+
+/* PAGE HEADING */
+
+.va-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.va-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.va-page-heading h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(30px, 3vw, 46px);
+    font-weight: 500;
+    letter-spacing: -1.7px;
+    line-height: 1.2;
+    margin: 12px 0 8px;
+}
+
+.va-page-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.va-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 10px 15px;
+    background: var(--black);
+    color: #fff;
+    border: 1px solid var(--black);
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.va-button-outline {
+    color: var(--black);
+    background: transparent;
+    border-color: #d6d4cf;
+}
+
+.va-button-outline:hover {
+    background: #fff;
+    border-color: var(--black);
+}
+
+.va-button svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* STATISTICS */
+
+.va-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.va-stat-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    min-width: 0;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.va-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.04);
+}
+
+.va-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.va-stat-icon,
+.va-overview-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    background: var(--ivory);
+    border-radius: 6px;
+    color: var(--black);
+    flex-shrink: 0;
+}
+
+.va-stat-card h2 {
+    font-size: clamp(19px, 1.8vw, 28px);
+    font-weight: 600;
+    letter-spacing: -.8px;
+    margin: 20px 0 10px;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.va-stat-card p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+/* PANELS */
+
+.va-dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.va-panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.va-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.va-panel-heading h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -.4px;
+}
+
+.va-panel-heading p {
+    margin: 0;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.va-period {
+    font-size: 10px;
+    white-space: nowrap;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+/* SALES CHART */
+
+.va-chart-total {
+    font-size: 29px;
+    letter-spacing: -1px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.va-chart-total small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.va-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.va-chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.va-chart-value {
+    font-size: 9px;
+    color: var(--muted);
+    text-align: center;
+    overflow-wrap: anywhere;
+    min-height: 26px;
+}
+
+.va-chart-track {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    max-width: 45px;
+    height: 155px;
+    background: #f1f0ed;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.va-chart-bar {
+    width: 100%;
+    background: #222;
+    border-radius: 4px 4px 0 0;
+    animation: va-grow .6s ease both;
+    transform-origin: bottom;
+}
+
+@keyframes va-grow {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+.va-chart-column strong {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.va-chart-column small {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* ORDER OVERVIEW */
+
+.va-overview-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #efeeeb;
+}
+
+.va-overview-row span {
+    color: #555;
+    font-size: 12px;
+}
+
+.va-overview-row strong {
+    margin-left: auto;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.va-overview-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+.va-overview-note p {
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* TABLES */
+
+.va-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.va-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.va-table th {
+    padding: 14px;
+    font-size: 10px;
+    letter-spacing: .6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--ivory);
+}
+
+.va-table td {
+    padding: 17px 14px;
+    font-size: 12px;
+    border-bottom: 1px solid #eeede9;
+}
+
+.va-table td strong {
+    font-weight: 600;
+}
+
+.va-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.va-table tbody tr:hover {
+    background: #fafaf8;
+}
+
+.va-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.va-status::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.va-status.green {
+    color: #39704b;
+    background: #edf5ee;
+}
+
+.va-status.amber {
+    color: #94701e;
+    background: #fbf4e5;
+}
+
+.va-status.red {
+    color: #a43e35;
+    background: #fbeeed;
+}
+
+.va-status.neutral {
+    color: #666;
+    background: #f0efec;
+}
+
+.va-empty {
+    text-align: center;
+    padding: 50px 20px !important;
+    color: var(--muted);
+}
+
+.va-empty svg {
+    width: 35px;
+    height: 35px;
+}
+
+.va-empty h3 {
+    color: var(--black);
+    font-weight: 500;
+}
+
+/* FLASH MESSAGES */
+
+.va-flash {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 18px;
+    margin-bottom: 24px;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.va-success {
+    color: #35683d;
+    background: #eaf3ea;
+    border: 1px solid #d0e2d1;
+}
+
+.va-warning {
+    color: #896a25;
+    background: #fff5e0;
+    border: 1px solid #e8dcb8;
+}
+
+.va-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 30px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* COLLAPSIBLE SIDEBAR */
+
+.va-overlay {
+    display: none;
+}
+
+@media (min-width: 1025px) {
+
+    body.va-sidebar-collapsed .va-sidebar {
+        transform: translateX(-100%);
+    }
+
+    body.va-sidebar-collapsed .va-workspace {
+        margin-left: 0;
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1350px) {
+
+    .va-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1024px) {
+
+    .va-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .va-workspace {
+        margin-left: 0;
+    }
+
+    body.va-mobile-open {
+        overflow: hidden;
+    }
+
+    body.va-mobile-open .va-sidebar {
+        transform: translateX(0);
+    }
+
+    body.va-mobile-open .va-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(0,0,0,.45);
+    }
+}
+
+@media (max-width: 700px) {
+
+    .va-header {
+        padding: 12px 16px;
+        min-height: 65px;
+    }
+
+    .va-main {
+        padding: 24px 16px;
+    }
+
+    .va-header-date,
+    .va-profile-text {
+        display: none;
+    }
+
+    .va-profile {
+        border: 0;
+        padding: 0;
+    }
+
+    .va-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .va-stat-grid {
+        gap: 10px;
+    }
+
+    .va-stat-card {
+        padding: 14px;
+    }
+
+    .va-stat-card h2 {
+        font-size: 21px;
+    }
+
+    .va-stat-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .va-stat-icon svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .va-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .va-panel {
+        padding: 18px;
+    }
+
+    .va-chart {
+        gap: 6px;
+    }
+
+    .va-chart-track {
+        height: 120px;
+    }
+
+    .va-chart-value {
+        font-size: 8px;
+    }
+
+    .va-footer {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+
+
+
+
+
+/* ===================================
+   ADMINISTRATOR ACCOUNT SECURITY
+=================================== */
+
+.va-security-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.va-security-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.va-form-field {
+    margin-bottom: 24px;
+}
+
+.va-form-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.va-form-field input,
+.va-form-field select,
+.va-form-field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    outline: none;
+    color: var(--black);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.va-form-field input:focus,
+.va-form-field select:focus,
+.va-form-field textarea:focus {
+    border-color: #555;
+    box-shadow: 0 0 0 3px rgba(0,0,0,.04);
+}
+
+.va-password-field {
+    position: relative;
+}
+
+.va-password-field input {
+    padding-right: 50px;
+}
+
+.va-password-field button {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 48px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    color: #777;
+}
+
+.va-password-field button:hover {
+    color: #141414;
+}
+
+.va-field-error {
+    display: block;
+    color: #a43e35;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.va-password-rules {
+    background: var(--ivory);
+    padding: 18px;
+    border-radius: 5px;
+    margin-bottom: 24px;
+}
+
+.va-password-rules strong {
+    font-size: 12px;
+}
+
+.va-password-rules p {
+    position: relative;
+    color: var(--muted);
+    font-size: 12px;
+    padding-left: 16px;
+    margin: 12px 0 0;
+    line-height: 1.6;
+}
+
+.va-password-rules p::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #777;
+}
+
+.va-security-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+    color: var(--muted);
+}
+
+.va-security-notice p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.va-security-form > .va-button {
+    min-height: 48px;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.va-account-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0 25px;
+    text-align: center;
+}
+
+.va-avatar-large {
+    width: 68px;
+    height: 68px;
+    font-size: 24px;
+}
+
+.va-account-identity h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 16px 0 6px;
+}
+
+.va-account-identity p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 0 15px;
+    overflow-wrap: anywhere;
+}
+
+.va-account-details > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.va-account-details span {
+    color: var(--muted);
+}
+
+.va-account-details strong {
+    font-weight: 500;
+    text-align: right;
+}
+
+.va-security-event {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.va-security-event:last-child {
+    border-bottom: 0;
+}
+
+.va-security-event strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.va-security-event small {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.va-muted {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 1150px) {
+
+    .va-security-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ===================================
+   ADMINISTRATORS & PERMISSIONS
+=================================== */
+
+.va-team-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.va-team-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 12px 20px;
+    background: #141414;
+    color: #fff;
+    border: 1px solid #141414;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.va-team-button:hover {
+    background: #333;
+    color: #fff;
+}
+
+.va-team-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.va-team-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.va-team-stats span {
+    font-size: 12px;
+    color: #777;
+}
+
+.va-team-stats h2 {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 38px;
+    font-weight: 500;
+    margin: 10px 0 0;
+}
+
+.va-team-panel {
+    margin-bottom: 24px;
+}
+
+.va-team-table-wrap {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.va-team-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.va-team-table th {
+    padding: 15px 12px;
+    background: #f6f5f2;
+    color: #777;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.va-team-table td {
+    padding: 19px 12px;
+    border-bottom: 1px solid #e5e3df;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.va-team-table td strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.va-team-table td small {
+    display: block;
+    color: #777;
+    font-size: 11px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.va-team-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.va-team-person .va-avatar {
+    flex-shrink: 0;
+}
+
+.va-team-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.va-team-status.active {
+    background: #edf3ee;
+    color: #386349;
+}
+
+.va-team-status.inactive {
+    background: #f9eeeb;
+    color: #a34739;
+}
+
+.va-team-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.va-team-small-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border: 1px solid #deddd9;
+    background: #fff;
+    color: #141414;
+    font-size: 11px;
+    font-family: inherit;
+    text-decoration: none;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.va-team-small-button:hover {
+    background: #f6f5f2;
+    border-color: #aaa;
+}
+
+.va-team-pagination {
+    margin-top: 20px;
+}
+
+.va-team-back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #777;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.va-team-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.va-permission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.va-permission-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid #e5e3df;
+    padding: 18px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.va-permission-item:has(input:checked) {
+    background: #f6f5f2;
+    border-color: #777;
+}
+
+.va-permission-item input {
+    accent-color: #141414;
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0;
+    flex-shrink: 0;
+}
+
+.va-permission-item strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.va-permission-item small {
+    display: block;
+    font-size: 10px;
+    color: #777;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.va-team-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(440px, calc(100% - 32px));
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    border: 1px solid #deddd9;
+    border-radius: 8px;
+    padding: 30px;
+    background: #fff;
+    color: #141414;
+}
+
+.va-team-dialog::backdrop {
+    background: rgba(0,0,0,.55);
+    backdrop-filter: blur(3px);
+}
+
+.va-team-dialog h2 {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 26px;
+    font-weight: 500;
+    margin: 0 0 12px;
+}
+
+.va-team-dialog p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #777;
+    margin-bottom: 24px;
+}
+
+.va-team-dialog .va-team-actions {
+    justify-content: flex-end;
+}
+
+.va-invitation-page {
+    margin: 0;
+    background: #f6f5f2;
+    font-family: 'DM Sans', Arial, sans-serif;
+    color: #141414;
+}
+
+.va-invitation-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100dvh;
+}
+
+.va-invitation-brand {
+    background: #141414;
+    color: #fff;
+    padding: clamp(35px, 6vw, 90px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.va-invitation-logo {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 65px;
+    line-height: 1;
+}
+
+.va-invitation-brand > span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 15px;
+    color: #aaa;
+}
+
+.va-invitation-brand h1 {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: clamp(40px, 5vw, 75px);
+    line-height: 1.1;
+    font-weight: 400;
+    margin: 80px 0 25px;
+}
+
+.va-invitation-brand p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #aaa;
+}
+
+.va-invitation-brand small {
+    margin-top: 70px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #999;
+}
+
+.va-invitation-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.va-invitation-form {
+    width: 100%;
+    max-width: 420px;
+}
+
+.va-invitation-form h1 {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 45px;
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.va-invitation-form > p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.va-invitation-form .va-team-button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.va-invitation-errors {
+    padding: 12px 18px;
+    background: #f9eeeb;
+    color: #a34739;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 1200px) {
+    .va-permission-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .va-team-form-grid,
+    .va-permission-grid,
+    .va-invitation-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .va-team-stats {
+        gap: 10px;
+    }
+
+    .va-team-stats .va-panel {
+        padding: 14px;
+    }
+
+    .va-team-stats h2 {
+        font-size: 28px;
+    }
+
+    .va-team-stats span {
+        font-size: 10px;
+    }
+
+    .va-invitation-brand {
+        padding: 30px;
+    }
+
+    .va-invitation-brand h1 {
+        font-size: 35px;
+        margin: 35px 0 15px;
+    }
+
+    .va-invitation-brand small {
+        margin-top: 25px;
+    }
+
+    .va-invitation-content {
+        padding: 35px 24px;
+    }
+}
+
+
